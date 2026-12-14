@@ -10,6 +10,7 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildSuburb, SUBURB_DEFAULTS, type SuburbParams } from "./suburb";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -49,4 +50,8 @@ sets.add("waterCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...WATER_
 sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
+});
+sets.add("suburb", (scene, p) => {
+  const q = p as Partial<SuburbParams>;
+  buildSuburb(scene, { ...SUBURB_DEFAULTS, ...q, lawn: { ...SUBURB_DEFAULTS.lawn, ...q.lawn }, houses: { ...SUBURB_DEFAULTS.houses, ...q.houses }, path: q.path === null ? null : { ...SUBURB_DEFAULTS.path!, ...q.path }, clear: q.clear ?? SUBURB_DEFAULTS.clear });
 });

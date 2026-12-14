@@ -438,3 +438,25 @@ vfx.add("props", (p) => {
   }
   return { object: g, update: () => {} };
 });
+
+// ---------------------------------------------------------------- gnome
+// A garden gnome: pointed hat, white beard, jacket and boots. pos is the ground point under it; rotY in degrees (0 faces +Z).
+vfx.add("gnome", (p) => {
+  const g = new THREE.Group(), M = (c: string, rough = 0.8) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
+  const part = (geo: THREE.BufferGeometry, c: string, x: number, y: number, z: number, rough?: number) => { const m = new THREE.Mesh(geo, M(c, rough)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+  const coat = p.coat ?? "#2a5fb0", hat = p.hat ?? "#c4262e";
+  if (p.pedestal) part(new THREE.CylinderGeometry(2.6, 2.9, 0.7, 28), "#9a9a94", 0, 0.35, 0, 0.95);
+  const y0 = p.pedestal ? 0.7 : 0;
+  for (const sx of [-1, 1]) part(new THREE.BoxGeometry(0.75, 0.55, 1.1), "#4a2f20", sx * 0.5, y0 + 0.28, 0.12);
+  part(new THREE.CylinderGeometry(0.8, 0.98, 1.5, 18), coat, 0, y0 + 1.3, 0);
+  part(new THREE.CylinderGeometry(1.0, 1.0, 0.22, 18), "#1c1a18", 0, y0 + 1.15, 0);
+  for (const sx of [-1, 1]) { const a = part(new THREE.CylinderGeometry(0.2, 0.22, 1.0, 10), coat, sx * 1.0, y0 + 1.55, 0.1); a.rotation.z = sx * 0.35; part(new THREE.SphereGeometry(0.24, 10, 8), "#f2dcc4", sx * 1.2, y0 + 1.05, 0.12); }
+  const beard = part(new THREE.ConeGeometry(0.85, 1.6, 16), p.beard ?? "#f4f2ee", 0, y0 + 2.05, 0.55, 1); beard.rotation.x = Math.PI;
+  part(new THREE.SphereGeometry(0.6, 16, 12), "#e8b894", 0, y0 + 2.55, 0.1);
+  part(new THREE.SphereGeometry(0.2, 10, 8), "#e0907a", 0, y0 + 2.5, 0.68);
+  part(new THREE.ConeGeometry(0.95, 2.4, 18), hat, 0, y0 + 3.75, 0.05);
+  g.position.set(...((p.pos ?? [0, 0, 0]) as [number, number, number]));
+  g.rotation.y = THREE.MathUtils.degToRad(p.rotY ?? 0);
+  g.scale.setScalar(p.scale ?? 1);
+  return { object: g, update: () => {} };
+});

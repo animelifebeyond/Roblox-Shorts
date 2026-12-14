@@ -76,3 +76,6 @@ export const contactShadow = (size = 3.2, opacity = 0.75) => {
   m.renderOrder = 1;
   return m;
 };
+
+/** DAY_SUBURB: bright blue-sky summer day for the suburb set (first pass, tune with the Preview workflow). */
+looks.add("DAY_SUBURB", { sky: { top: "#3f86d8", horizon: "#b5d6f4", gradientHeight: 0.35, haze: "#e8f2fc", hazeHeight: 0.04, cloudLight: "#ffffff", cloudDark: "#c9d6e8", cloudCover: 0.45, cloudScale: 1.1, cloudSeed: 5 }, fog: { color: "#cfe2f4", density: 0.0012 }, lights: { hemi: { sky: "#d6e8ff", ground: "#7a9a58", intensity: 1.15 }, key: { color: "#fff6e0", intensity: 2.6, from: [-0.55, 0.85, 0.5], shadow: true } }, post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.12, radius: 0.6, threshold: 0.95 }, grade: { saturation: 1.12, contrast: 1, lift: [0, 0, 0], gain: [1, 1, 1], gamma: 1, vignette: 0 } } });

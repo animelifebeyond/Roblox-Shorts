@@ -1,0 +1,332 @@
+{
+ "audio": "audio/preview-suburb.wav",
+ "names": [],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "1_wide",
+   "cue": 0,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 40
+   },
+   "setParams": {
+    "clear": [
+     [
+      0,
+      -2,
+      3.4
+     ],
+     [
+      4,
+      3,
+      2
+     ]
+    ]
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      4,
+      3
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "type": "gnome",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "rotY": 15,
+     "pedestal": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       4.5,
+       14
+      ],
+      "target": [
+       0,
+       5,
+       -24
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.5,
+       4.5,
+       13
+      ],
+      "target": [
+       0,
+       5,
+       -24
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2_lawn",
+   "cue": 4,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 24
+   },
+   "setParams": {
+    "clear": [
+     [
+      0,
+      -2,
+      3.4
+     ]
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "gnome",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "rotY": 15,
+     "pedestal": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -5,
+       2.2,
+       9
+      ],
+      "target": [
+       0,
+       2.4,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -4.2,
+       2.2,
+       8.4
+      ],
+      "target": [
+       0,
+       2.4,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3_gnome",
+   "cue": 8,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -2
+    ],
+    "extent": 18
+   },
+   "setParams": {
+    "clear": [
+     [
+      0,
+      -2,
+      3.4
+     ]
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "gnome",
+     "pos": [
+      0,
+      0,
+      -2
+     ],
+     "rotY": 20,
+     "pedestal": true
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       3.4,
+       5
+      ],
+      "target": [
+       0,
+       3.2,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.2,
+       3.4,
+       4.6
+      ],
+      "target": [
+       0,
+       3.2,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  },
+  {
+   "id": "4_kid",
+   "cue": 12,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     3
+    ],
+    "extent": 26
+   },
+   "setParams": {
+    "clear": [
+     [
+      -1.6,
+      6,
+      2.4
+     ],
+     [
+      2.6,
+      1,
+      2.4
+     ]
+    ]
+   },
+   "actors": [
+    {
+     "character": "kid",
+     "pos": [
+      -1.6,
+      6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    },
+    {
+     "character": "grandpa",
+     "pos": [
+      2.6,
+      1
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "type": "gnome",
+     "pos": [
+      -7,
+      0,
+      -8
+     ],
+     "rotY": -30
+    }
+   ],
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.4,
+       15
+      ],
+      "target": [
+       0,
+       4.4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0,
+       4.4,
+       13.6
+      ],
+      "target": [
+       0,
+       4.4,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   }
+  }
+ ]
+}

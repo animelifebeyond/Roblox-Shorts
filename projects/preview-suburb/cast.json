@@ -1,0 +1,42 @@
+{
+ "kid": {
+  "skin": "#f0c8a0",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#e8601c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f4f4f2"
+   },
+   "sleeves": {
+    "color": "#f4f4f2"
+   },
+   "legs": {
+    "color": "#3a5a8a",
+    "shoes": "#2a2a30"
+   }
+  }
+ },
+ "grandpa": {
+  "skin": "#e6bf9c",
+  "hair": {
+   "style": "sidePart",
+   "color": "#cfcfd2"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#5a3f36"
+   },
+   "sleeves": {
+    "color": "#5a3f36"
+   },
+   "legs": {
+    "color": "#2e2b2a",
+    "shoes": "#1a1a1a"
+   }
+  }
+ }
+}
