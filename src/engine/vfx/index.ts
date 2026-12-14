@@ -440,23 +440,29 @@ vfx.add("props", (p) => {
 });
 
 // ---------------------------------------------------------------- gnome
-// A garden gnome: pointed hat, white beard, jacket and boots. pos is the ground point under it; rotY in degrees (0 faces +Z).
+// A garden gnome with a face: pointed hat tipped slightly, bushy brows, eyes, big nose, moustache, long white beard, jacket, belt, boots.
+// pos = ground point under it; rotY in degrees (0 faces +Z); default scale 0.75 (about 4 studs tall, shorter than an avatar).
 vfx.add("gnome", (p) => {
-  const g = new THREE.Group(), M = (c: string, rough = 0.8) => new THREE.MeshStandardMaterial({ color: c, roughness: rough });
-  const part = (geo: THREE.BufferGeometry, c: string, x: number, y: number, z: number, rough?: number) => { const m = new THREE.Mesh(geo, M(c, rough)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
-  const coat = p.coat ?? "#2a5fb0", hat = p.hat ?? "#c4262e";
-  if (p.pedestal) part(new THREE.CylinderGeometry(2.6, 2.9, 0.7, 28), "#9a9a94", 0, 0.35, 0, 0.95);
-  const y0 = p.pedestal ? 0.7 : 0;
-  for (const sx of [-1, 1]) part(new THREE.BoxGeometry(0.75, 0.55, 1.1), "#4a2f20", sx * 0.5, y0 + 0.28, 0.12);
-  part(new THREE.CylinderGeometry(0.8, 0.98, 1.5, 18), coat, 0, y0 + 1.3, 0);
-  part(new THREE.CylinderGeometry(1.0, 1.0, 0.22, 18), "#1c1a18", 0, y0 + 1.15, 0);
-  for (const sx of [-1, 1]) { const a = part(new THREE.CylinderGeometry(0.2, 0.22, 1.0, 10), coat, sx * 1.0, y0 + 1.55, 0.1); a.rotation.z = sx * 0.35; part(new THREE.SphereGeometry(0.24, 10, 8), "#f2dcc4", sx * 1.2, y0 + 1.05, 0.12); }
-  const beard = part(new THREE.ConeGeometry(0.85, 1.6, 16), p.beard ?? "#f4f2ee", 0, y0 + 2.05, 0.55, 1); beard.rotation.x = Math.PI;
-  part(new THREE.SphereGeometry(0.6, 16, 12), "#e8b894", 0, y0 + 2.55, 0.1);
-  part(new THREE.SphereGeometry(0.2, 10, 8), "#e0907a", 0, y0 + 2.5, 0.68);
-  part(new THREE.ConeGeometry(0.95, 2.4, 18), hat, 0, y0 + 3.75, 0.05);
+  const g = new THREE.Group(), inner = new THREE.Group(); g.add(inner);
+  const M = (c: string, rough = 0.8, glow = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, emissive: new THREE.Color(glow ? c : "#000000"), emissiveIntensity: glow });
+  const part = (geo: THREE.BufferGeometry, c: string, x: number, y: number, z: number, rough = 0.8, glow = 0) => { const m = new THREE.Mesh(geo, M(c, rough, glow)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; inner.add(m); return m; };
+  const coat = p.coat ?? "#2a5fb0", hat = p.hat ?? "#c4262e", beard = p.beard ?? "#f6f4ef";
+  if (p.pedestal) { part(new THREE.CylinderGeometry(2.6, 2.9, 0.7, 28), "#9a9a94", 0, 0.35, 0, 0.95); part(new THREE.CylinderGeometry(2.3, 2.3, 0.05, 28), "#a9a9a2", 0, 0.72, 0, 0.95); }
+  const y0 = p.pedestal ? 0.72 : 0;
+  for (const sx of [-1, 1]) { part(new THREE.BoxGeometry(0.8, 0.55, 1.15), "#4a2f20", sx * 0.5, y0 + 0.28, 0.15); part(new THREE.CylinderGeometry(0.3, 0.32, 0.8, 10), "#3d3a52", sx * 0.5, y0 + 0.9, 0); }
+  part(new THREE.CylinderGeometry(0.72, 0.95, 1.45, 18), coat, 0, y0 + 1.75, 0);
+  part(new THREE.CylinderGeometry(0.98, 0.98, 0.2, 18), "#1c1a18", 0, y0 + 1.3, 0);
+  part(new THREE.BoxGeometry(0.3, 0.24, 0.07), "#d9b44a", 0, y0 + 1.3, 0.98, 0.3);
+  for (const sx of [-1, 1]) { const a = part(new THREE.CylinderGeometry(0.2, 0.23, 1.0, 10), coat, sx * 1.0, y0 + 1.95, 0.15); a.rotation.z = sx * 0.4; part(new THREE.SphereGeometry(0.26, 10, 8), "#f2dcc4", sx * 1.25, y0 + 1.45, 0.2); }
+  part(new THREE.SphereGeometry(0.64, 18, 14), "#e8b894", 0, y0 + 2.85, 0.05);
+  part(new THREE.SphereGeometry(0.21, 10, 8), "#e0907a", 0, y0 + 2.78, 0.66);
+  for (const sx of [-1, 1]) { part(new THREE.SphereGeometry(0.075, 8, 6), "#1a1418", sx * 0.24, y0 + 2.95, 0.58, 0.4); const b = part(new THREE.BoxGeometry(0.34, 0.12, 0.14), beard, sx * 0.24, y0 + 3.12, 0.55, 1, 0.1); b.rotation.z = sx * -0.25; }
+  for (const sx of [-1, 1]) { const m = part(new THREE.SphereGeometry(0.3, 10, 8), beard, sx * 0.24, y0 + 2.55, 0.6, 1, 0.12); m.scale.set(1, 0.55, 0.7); part(new THREE.SphereGeometry(0.36, 10, 8), beard, sx * 0.38, y0 + 2.5, 0.28, 1, 0.12); }
+  const bd = part(new THREE.ConeGeometry(0.72, 1.45, 14), beard, 0, y0 + 1.95, 0.5, 1, 0.12); bd.rotation.x = Math.PI; bd.scale.z = 0.7;
+  const h = part(new THREE.ConeGeometry(0.88, 2.3, 18), hat, 0, y0 + 4.35, 0); h.rotation.set(-0.08, 0, 0.1);
+  part(new THREE.CylinderGeometry(0.9, 0.9, 0.12, 18), "#a81e26", 0, y0 + 3.2, 0.02);
+  inner.scale.setScalar(p.scale ?? 0.75);
   g.position.set(...((p.pos ?? [0, 0, 0]) as [number, number, number]));
   g.rotation.y = THREE.MathUtils.degToRad(p.rotY ?? 0);
-  g.scale.setScalar(p.scale ?? 1);
   return { object: g, update: () => {} };
 });

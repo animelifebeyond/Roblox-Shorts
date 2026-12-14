@@ -10,6 +10,26 @@ const torso = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stripes"), color: hex, color2: hex, bands: z.number().int().min(2).max(12).optional() }).strict(),
   z.object({ kind: z.literal("plaid"), color: hex, color2: hex }).strict(),
   z.object({ kind: z.literal("coat"), color: hex, trim: hex }).strict(),
+  z.object({ kind: z.literal("hoodie"), color: hex, trim: hex }).strict(), // pocket, drawstrings, ribbed hem
+  z.object({ kind: z.literal("overalls"), color: hex, shirt: hex }).strict(), // color = denim, shirt = what is worn under it
+  z.object({ kind: z.literal("graphic"), color: hex, emblem: z.enum(["star", "heart", "bolt", "smile", "skull"]), emblemColor: hex }).strict(),
+  z.object({ kind: z.literal("jacket"), color: hex, shirt: hex, trim: hex }).strict(), // zip jacket over a tee
+  z.object({ kind: z.literal("dress"), color: hex, trim: hex }).strict(), // fitted bodice with a waist band (add the skirt accessory)
+]);
+const acc = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("glasses"), color: hex.optional(), shape: z.enum(["round", "square"]).optional() }).strict(),
+  z.object({ kind: z.literal("sunglasses"), color: hex.optional() }).strict(),
+  z.object({ kind: z.literal("cap"), color: hex, brim: hex.optional() }).strict(), // pair with hair "bald" or "tufts"
+  z.object({ kind: z.literal("headphones"), color: hex }).strict(),
+  z.object({ kind: z.literal("backpack"), color: hex, strap: hex.optional() }).strict(),
+  z.object({ kind: z.literal("scarf"), color: hex, color2: hex.optional() }).strict(),
+  z.object({ kind: z.literal("cape"), color: hex, lining: hex.optional() }).strict(),
+  z.object({ kind: z.literal("bowtie"), color: hex }).strict(),
+  z.object({ kind: z.literal("tie"), color: hex }).strict(),
+  z.object({ kind: z.literal("watch"), color: hex }).strict(),
+  z.object({ kind: z.literal("crown"), color: hex }).strict(),
+  z.object({ kind: z.literal("topHat"), color: hex, band: hex.optional() }).strict(),
+  z.object({ kind: z.literal("skirt"), color: hex, color2: hex.optional() }).strict(),
 ]);
 
 export const characterDef = z.object({
@@ -20,6 +40,7 @@ export const characterDef = z.object({
     sleeves: z.object({ color: hex, length: z.number().min(0).max(1).optional(), cuff: hex.optional() }).strict().optional(),
     legs: z.object({ color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional() }).strict(),
   }).strict(),
+  accessories: z.array(acc).max(6).optional(),
 }).strict();
 
 export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), characterDef);

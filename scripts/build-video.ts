@@ -111,6 +111,19 @@ const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf
 const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 fs.writeFileSync(path.join(dir, "final.json"), JSON.stringify({ shots: file, captions, audio: story.audio }, null, 1));
+// ---- collision warnings: characters and props must not stand inside each other (the engine does not stop them)
+{
+  const pts = (a: any): [number, number][] => [a.pos, ...(a.path ?? []).map((k: any) => k.pos)].filter(Boolean);
+  for (const sh of shots as any[]) {
+    const items: { name: string; at: [number, number][]; r: number }[] = [];
+    for (const a of sh.actors ?? []) items.push({ name: a.character, at: pts(a), r: 1.15 });
+    for (const v of sh.vfx ?? []) if (v.type === "gnome" && v.pos) items.push({ name: "gnome", at: [[v.pos[0], v.pos[2]]], r: v.pedestal ? 2.0 : 0.9 });
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) for (const p1 of items[i].at) for (const p2 of items[j].at) {
+      const d = Math.hypot(p1[0] - p2[0], p1[1] - p2[1]), need = items[i].r + items[j].r;
+      if (d < need) console.log(`WARNING shot ${sh.id}: ${items[i].name} and ${items[j].name} overlap (${d.toFixed(1)} studs apart, need at least ${need.toFixed(1)}). Move one of them.`);
+    }
+  }
+}
 sounds.sort((a, b) => a.t - b.t);
 fs.writeFileSync(path.join(dir, "sounds.json"), JSON.stringify(sounds, null, 1));
 const lens = shots.map((s: any) => s.frames / FPS);

@@ -7,17 +7,34 @@
   },
   "outfit": {
    "torso": {
-    "kind": "plain",
-    "color": "#f4f4f2"
+    "kind": "hoodie",
+    "color": "#2f7d6b",
+    "trim": "#f2efec"
    },
    "sleeves": {
-    "color": "#f4f4f2"
+    "color": "#2f7d6b",
+    "cuff": "#1f5a4c"
    },
    "legs": {
     "color": "#3a5a8a",
-    "shoes": "#2a2a30"
+    "shoes": "#f2efec"
    }
-  }
+  },
+  "accessories": [
+   {
+    "kind": "glasses",
+    "color": "#1f1f24",
+    "shape": "round"
+   },
+   {
+    "kind": "backpack",
+    "color": "#d9542c"
+   },
+   {
+    "kind": "watch",
+    "color": "#2a2a2e"
+   }
+  ]
  },
  "grandpa": {
   "skin": "#e6bf9c",
@@ -27,16 +44,96 @@
   },
   "outfit": {
    "torso": {
-    "kind": "plain",
-    "color": "#5a3f36"
+    "kind": "jacket",
+    "color": "#6a4a38",
+    "shirt": "#e8e2d0",
+    "trim": "#c9a24a"
    },
    "sleeves": {
-    "color": "#5a3f36"
+    "color": "#6a4a38"
    },
    "legs": {
     "color": "#2e2b2a",
     "shoes": "#1a1a1a"
    }
-  }
+  },
+  "accessories": [
+   {
+    "kind": "bowtie",
+    "color": "#a82828"
+   },
+   {
+    "kind": "glasses",
+    "color": "#6b5a3c",
+    "shape": "square"
+   }
+  ]
+ },
+ "mia": {
+  "skin": "#8d5a3c",
+  "hair": {
+   "style": "ponytail",
+   "color": "#1c1412"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#e6a8c8",
+    "trim": "#a14a78"
+   },
+   "sleeves": {
+    "color": "#e6a8c8",
+    "length": 0.4
+   },
+   "legs": {
+    "color": "#8d5a3c",
+    "shoes": "#a14a78"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "skirt",
+    "color": "#e6a8c8",
+    "color2": "#a14a78"
+   },
+   {
+    "kind": "headphones",
+    "color": "#f2c14e"
+   }
+  ]
+ },
+ "sam": {
+  "skin": "#f3d2b0",
+  "hair": {
+   "style": "bald",
+   "color": "#000000"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "graphic",
+    "color": "#2a3a5a",
+    "emblem": "bolt",
+    "emblemColor": "#f6d44a"
+   },
+   "sleeves": {
+    "color": "#2a3a5a"
+   },
+   "legs": {
+    "color": "#3b3b44",
+    "shoes": "#d9542c"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "cap",
+    "color": "#c4262e",
+    "brim": "#f2efec"
+   },
+   {
+    "kind": "scarf",
+    "color": "#f2c14e",
+    "color2": "#c4262e"
+   }
+  ]
  }
 }

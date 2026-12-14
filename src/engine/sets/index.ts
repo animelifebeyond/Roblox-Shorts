@@ -53,5 +53,5 @@ sets.add("volcano", (scene, p, seed) => {
 });
 sets.add("suburb", (scene, p) => {
   const q = p as Partial<SuburbParams>;
-  buildSuburb(scene, { ...SUBURB_DEFAULTS, ...q, lawn: { ...SUBURB_DEFAULTS.lawn, ...q.lawn }, houses: { ...SUBURB_DEFAULTS.houses, ...q.houses }, path: q.path === null ? null : { ...SUBURB_DEFAULTS.path!, ...q.path }, clear: q.clear ?? SUBURB_DEFAULTS.clear });
+  buildSuburb(scene, { ...SUBURB_DEFAULTS, ...q, lawn: { ...SUBURB_DEFAULTS.lawn, ...q.lawn }, houses: { ...SUBURB_DEFAULTS.houses, ...q.houses }, path: q.path === null ? null : { ...SUBURB_DEFAULTS.path!, ...q.path }, clear: q.clear ?? SUBURB_DEFAULTS.clear, trees: q.trees ?? SUBURB_DEFAULTS.trees });
 });
