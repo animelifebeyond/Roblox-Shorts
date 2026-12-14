@@ -1,0 +1,74 @@
+name: Preview stills
+
+# Renders ONE picture per shot of a project (a few minutes, not 20+) and saves them in the repo under previews/<project>/.
+# Use it to check how a set, characters or lighting look before spending a full render.
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project folder name under projects/"
+        default: "preview-suburb"
+      size:
+        description: "Picture size WxH"
+        default: "720x1280"
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - name: Install
+        run: |
+          npm ci
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libcups2 libpango-1.0-0 libcairo2
+          npx remotion browser ensure
+      - name: Build shots with placeholder timing
+        run: |
+          P="${{ github.event.inputs.project }}"
+          python3 - <<PY
+          import json
+          w=open("projects/$P/script.txt",encoding="utf-8").read().split(); t=0.0; out=[]
+          for x in w:
+              out.append({"w":x,"t":round(t,3),"end":round(t+0.28,3)}); t+=0.32
+          json.dump({"speech_end":round(t,3),"words":out},open("projects/$P/words.json","w"))
+          PY
+          npx tsx scripts/build-video.ts projects/$P
+          SIZE="${{ github.event.inputs.size }}"; W=${SIZE%x*}; H=${SIZE#*x}
+          python3 - <<PY
+          import json
+          f="projects/$P/final.json"; d=json.load(open(f)); d["shots"]["width"]=$W; d["shots"]["height"]=$H
+          json.dump(d,open(f,"w"))
+          PY
+      - name: Render one picture per shot
+        run: |
+          P="${{ github.event.inputs.project }}"
+          mkdir -p out
+          python3 - <<PY > frames.txt
+          import json
+          d=json.load(open("projects/$P/final.json")); start=0
+          for i,s in enumerate(d["shots"]["shots"],1):
+              print(i, start + max(0, min(s["frames"]-1, s["frames"]//2))); start += s["frames"]
+          PY
+          cat frames.txt
+          while read I F; do
+            npx remotion still src/index.ts Final out/shot_$(printf %02d $I).png --props=projects/$P/final.json --frame=$F --gl=swangle --timeout=240000
+          done < frames.txt
+      - name: Contact sheet and save to repo
+        run: |
+          P="${{ github.event.inputs.project }}"
+          N=$(ls out/shot_*.png | wc -l)
+          mkdir -p previews/$P
+          cp out/shot_*.png previews/$P/
+          ffmpeg -y -v error -pattern_type glob -i 'out/shot_*.png' -vf "scale=360:-1,tile=${N}x1" -frames:v 1 previews/$P/sheet.jpg
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -f previews
+          git commit -m "Preview stills for $P" || echo "nothing new"
+          git push
+          echo "Pictures saved in previews/$P/ (open sheet.jpg first)" >> "$GITHUB_STEP_SUMMARY"
