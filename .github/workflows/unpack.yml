@@ -1,0 +1,20 @@
+name: Unpack studio zip
+on:
+  push:
+    paths: ["roblox-shorts-studio.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip into the repo
+        run: |
+          unzip -oq roblox-shorts-studio.zip -x ".github/workflows/*"
+          rm roblox-shorts-studio.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Unpack studio files"
+          git push
