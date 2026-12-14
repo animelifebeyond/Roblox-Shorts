@@ -145,13 +145,17 @@ jobs:
         with: { name: prepared, path: . }
       - uses: actions/download-artifact@v4
         with: { pattern: "part-*", path: parts }
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
       - name: Join pictures and add sound
         run: |
           P=${{ needs.prepare.outputs.project }}
           ls parts/*/part_*.mp4 | sort -V | sed "s|^|file '$PWD/|; s|$|'|" > list.txt
           cat list.txt
           ffmpeg -y -f concat -safe 0 -i list.txt -i public/audio/$P.wav \
-            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$P.mp4"
+            -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "$P.mp4"
       - name: Publish as a release (download from your phone)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
