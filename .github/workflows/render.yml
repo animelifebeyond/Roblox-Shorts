@@ -62,19 +62,32 @@ jobs:
           npm ci
           pip install -r requirements.txt edge-tts
 
-      - name: Voice-over (generated unless you supplied a recording)
+      - name: Voice-over (your recording if you uploaded one, otherwise generated)
         run: |
           P=${{ steps.p.outputs.project }}
-          mkdir -p projects/$P/audio
-          if [ ! -f projects/$P/audio/narration.wav ]; then
-            python scripts/ci_voice.py projects/$P/script.txt projects/$P/audio/narration.wav \
-              --voice "${{ github.event.inputs.voice || 'en-US-GuyNeural' }}" --rate "${{ github.event.inputs.rate || '+20%' }}"
-            python scripts/align.py projects/$P/audio/narration.wav projects/$P/script.txt projects/$P/words.json
-            python scripts/tighten_pauses.py projects/$P/audio/narration.wav projects/$P/words.json projects/$P/audio/narration_tight.wav
-            mv projects/$P/audio/narration_tight.wav projects/$P/audio/narration.wav
+          A=projects/$P/audio
+          mkdir -p $A
+          TIGHT=0
+          # your own recording: narration.mp3 / .m4a / .wav / .ogg / .aac, uploaded in projects/<name>/ or projects/<name>/audio/
+          SRC=$(ls projects/$P/narration.* $A/narration.* 2>/dev/null | grep -v 'narration.wav$' | head -1 || true)
+          if [ -z "$SRC" ] && [ -f projects/$P/narration.wav ]; then mv projects/$P/narration.wav $A/narration.wav; fi
+          if [ -n "$SRC" ]; then
+            echo "Using your recording: $SRC"
+            python -c "import imageio_ffmpeg,subprocess,sys; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-y','-v','error','-i',sys.argv[1],'-ac','1','-ar','48000',sys.argv[2]],check=True)" "$SRC" $A/narration.wav
+            TIGHT=1
           fi
-          python scripts/align.py projects/$P/audio/narration.wav projects/$P/script.txt projects/$P/words.json
-          python scripts/voice_check.py projects/$P/audio/narration.wav projects/$P/words.json || true
+          if [ ! -f $A/narration.wav ]; then
+            python scripts/ci_voice.py projects/$P/script.txt $A/narration.wav \
+              --voice "${{ github.event.inputs.voice || 'en-US-GuyNeural' }}" --rate "${{ github.event.inputs.rate || '+20%' }}"
+            TIGHT=1
+          fi
+          python scripts/align.py $A/narration.wav projects/$P/script.txt projects/$P/words.json
+          if [ "$TIGHT" = "1" ]; then
+            python scripts/tighten_pauses.py $A/narration.wav projects/$P/words.json $A/narration_tight.wav
+            mv $A/narration_tight.wav $A/narration.wav
+            python scripts/align.py $A/narration.wav projects/$P/script.txt projects/$P/words.json
+          fi
+          python scripts/voice_check.py $A/narration.wav projects/$P/words.json || true
 
       - name: Build timing and mix sound
         run: |
