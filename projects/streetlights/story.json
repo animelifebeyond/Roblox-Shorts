@@ -1,0 +1,2795 @@
+{
+ "audio": "audio/streetlights.wav",
+ "names": [
+  "Leaky",
+  "Bo's",
+  "Pip's",
+  "Jun",
+  "Grandpa"
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "01_world",
+   "cue": 0,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       5,
+       26
+      ],
+      "target": [
+       -3,
+       5,
+       -60
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.4,
+       5.0,
+       15.68
+      ],
+      "target": [
+       -3,
+       5,
+       -60
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -30
+    ],
+    "extent": 80
+   }
+  },
+  {
+   "id": "02_eat",
+   "cue": 3,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "setParams": {
+    "flames": true
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       3.6,
+       7
+      ],
+      "target": [
+       -7.6,
+       2.6,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.11,
+       3.5,
+       5.9
+      ],
+      "target": [
+       -7.6,
+       2.6,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -6.4,
+        0.08,
+        -2.5
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      }
+     ]
+    }
+   ],
+   "sound": "whoosh",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "03_see",
+   "cue": 7,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "setParams": {
+    "flames": true
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       3.4,
+       6.5
+      ],
+      "target": [
+       -7.6,
+       2.4,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.232,
+       3.28,
+       5.24
+      ],
+      "target": [
+       -7.6,
+       2.4,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -6.4,
+        0.08,
+        -2.5
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "04_vanish",
+   "cue": 9,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "setParams": {
+    "flames": true
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.5,
+       3.4,
+       6.2
+      ],
+      "target": [
+       -7.6,
+       2.4,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2.232,
+       3.28,
+       4.976
+      ],
+      "target": [
+       -7.6,
+       2.4,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 80,
+     "box": [
+      3,
+      3,
+      3
+     ],
+     "centre": [
+      -6.4,
+      1.5,
+      -2.5
+     ],
+     "size": 0.14
+    }
+   ],
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "pop",
+     "word": 9
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "05_rule",
+   "cue": 11,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       12
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       10.56
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 13,
+       "v": "angryTalk"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 14
+      }
+     ],
+     "talk": [
+      11,
+      15
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "06_never",
+   "cue": 16,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.7,
+       6.88
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 16
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "07_holes",
+   "cue": 19,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       12
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       10.56
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 22,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 22
+      }
+     ],
+     "talk": [
+      19,
+      22
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -2.5,
+        0.08,
+        -3.5
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        1.2,
+        0.08,
+        -6
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -0.5,
+        0.08,
+        -9
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "08_leaky",
+   "cue": 23,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.4,
+       12
+      ],
+      "target": [
+       0,
+       3.9,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.3500000000000005,
+       10.8
+      ],
+      "target": [
+       0,
+       3.9,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      -2.4,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "deadpan"
+      }
+     ],
+     "yaw": 20,
+     "talk": [
+      23,
+      26
+     ]
+    },
+    {
+     "character": "bo",
+     "pos": [
+      2.6,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "laugh"
+      },
+      {
+       "word": 26,
+       "v": "bigHappy"
+      }
+     ],
+     "yaw": -20,
+     "clips": [
+      {
+       "clip": "handUpQuick",
+       "word": 24
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "09_glow",
+   "cue": 27,
+   "set": "fireStreet",
+   "look": "DUSK_MAGENTA",
+   "lookOverrides": {
+    "fog": {
+     "color": "#c9a6c8",
+     "density": 0.0035
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3,
+       5,
+       24
+      ],
+      "target": [
+       -4,
+       4,
+       -70
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.3,
+       4.9,
+       14.6
+      ],
+      "target": [
+       -4,
+       4,
+       -70
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 2.0,
+     "light": 13
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 2.0,
+     "light": 13
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 2.0,
+     "light": 13
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -52
+     ],
+     "size": 2.0,
+     "light": 13
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -68
+     ],
+     "size": 0.6,
+     "light": 3
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -84
+     ],
+     "size": 0.6,
+     "light": 3
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -100
+     ],
+     "size": 0.6,
+     "light": 3
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -116
+     ],
+     "size": 0.6,
+     "light": 3
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -132
+     ],
+     "size": 0.6,
+     "light": 3
+    }
+   ],
+   "sound": "whoosh",
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -30
+    ],
+    "extent": 80
+   }
+  },
+  {
+   "id": "10_grandpa",
+   "cue": 31,
+   "set": "kitchen",
+   "look": "INTERIOR_NEUTRAL",
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.9
+     },
+     "key": {
+      "color": "#fff0dc",
+      "intensity": 1.8,
+      "from": [
+       0.5,
+       0.8,
+       0.7
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9,
+       4.5,
+       2.5
+      ],
+      "target": [
+       -4,
+       4,
+       -3
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7.7,
+       4.45,
+       1.95
+      ],
+      "target": [
+       -4,
+       4,
+       -3
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandpa",
+     "pos": [
+      -4,
+      -3
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      },
+      {
+       "word": 35,
+       "v": "neutralTalk"
+      }
+     ],
+     "yaw": 20,
+     "talk": true
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -4,
+     3,
+     -3
+    ],
+    "extent": 26
+   }
+  },
+  {
+   "id": "11_fog",
+   "cue": 39,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.016
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2,
+       5,
+       22
+      ],
+      "target": [
+       -3,
+       4,
+       -60
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       4.9,
+       13.799999999999999
+      ],
+      "target": [
+       -3,
+       4,
+       -60
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 0.7,
+     "light": 3
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 0.7,
+     "light": 3
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 0.7,
+     "light": 3
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -30
+    ],
+    "extent": 80
+   }
+  },
+  {
+   "id": "12_lost",
+   "cue": 43,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6,
+       12
+      ],
+      "target": [
+       0,
+       3.5,
+       -18
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       5.75,
+       9.0
+      ],
+      "target": [
+       0,
+       3.5,
+       -18
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "crowds": [
+    {
+     "palette": "water",
+     "count": 30,
+     "area": [
+      -14,
+      -30,
+      14,
+      -4
+     ],
+     "facing": 0,
+     "mood": "worried",
+     "seed": 7
+    }
+   ],
+   "sound": "whoosh",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -16
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "13_bo_on",
+   "cue": 47,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       11
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       9.56
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "bo",
+     "pos": [
+      0,
+      -1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      },
+      {
+       "word": 48,
+       "v": "nervous"
+      }
+     ],
+     "yaw": 0
+    }
+   ],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -1.5,
+        3.0,
+        0.6
+       ],
+       "size": [
+        0.3,
+        1.3
+       ],
+       "color": "#9a9aa2",
+       "rotZ": 90
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -2.2,
+        3.0,
+        0.6
+       ],
+       "size": [
+        0.42,
+        0.2
+       ],
+       "color": "#fff6c0",
+       "rotZ": 90,
+       "glow": 2.2
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "14_bo_off",
+   "cue": 49,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       11
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       9.56
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "bo",
+     "pos": [
+      0,
+      -1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "yaw": 0
+    }
+   ],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -1.5,
+        3.0,
+        0.6
+       ],
+       "size": [
+        0.3,
+        1.3
+       ],
+       "color": "#9a9aa2",
+       "rotZ": 90
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        -2.2,
+        3.0,
+        0.6
+       ],
+       "size": [
+        0.42,
+        0.2
+       ],
+       "color": "#4a4a50",
+       "rotZ": 90
+      }
+     ]
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "15_pip_on",
+   "cue": 50,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       11
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       9.56
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      0,
+      -1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "yaw": 0
+    }
+   ],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -1.6,
+        3.0,
+        0.4
+       ],
+       "size": [
+        0.16,
+        3.4
+       ],
+       "color": "#6a4a30"
+      }
+     ]
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -1.6,
+      5.0,
+      0.4
+     ],
+     "size": 1.4,
+     "light": 8
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "16_pip_off",
+   "cue": 52,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       11
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       9.56
+      ],
+      "target": [
+       0,
+       4.0,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "pip",
+     "pos": [
+      0,
+      -1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "yaw": 0
+    }
+   ],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -1.6,
+        3.0,
+        0.4
+       ],
+       "size": [
+        0.16,
+        3.4
+       ],
+       "color": "#6a4a30"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "hiss",
+     "word": 52
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "17_jun",
+   "cue": 54,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       7
+      ],
+      "target": [
+       0,
+       4.7,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.7,
+       5.88
+      ],
+      "target": [
+       0,
+       4.7,
+       -1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "jun",
+     "pos": [
+      0,
+      -1
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "scream"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 54
+      }
+     ]
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "18_nothing",
+   "cue": 56,
+   "set": "nightField",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.014
+    }
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5,
+       14
+      ],
+      "target": [
+       0,
+       3.5,
+       -30
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.88,
+       10.48
+      ],
+      "target": [
+       0,
+       3.5,
+       -30
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "sfx": [
+    {
+     "type": "drip",
+     "word": 56
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -20
+    ],
+    "extent": 50
+   }
+  },
+  {
+   "id": "19_understood",
+   "cue": 57,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.016
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.7,
+       6.88
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      },
+      {
+       "word": 59,
+       "v": "dotSmile"
+      }
+     ],
+     "yaw": 0,
+     "talk": [
+      57,
+      64
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.2,
+     "light": 7
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.2,
+     "light": 7
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "20_empty",
+   "cue": 65,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.016
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.5,
+       4.3,
+       12
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.44,
+       4.264,
+       10.56
+      ],
+      "target": [
+       0,
+       4.0,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      },
+      {
+       "word": 68,
+       "v": "bigHappy"
+      }
+     ],
+     "yaw": 0,
+     "clips": [
+      {
+       "clip": "shrugOut",
+       "word": 66
+      }
+     ],
+     "talk": [
+      65,
+      68
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.0,
+     "light": 6
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.0,
+     "light": 6
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "21_clink",
+   "cue": 69,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#2a2030",
+     "density": 0.016
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       2.6,
+       5
+      ],
+      "target": [
+       0,
+       0.4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       2.468,
+       4.7
+      ],
+      "target": [
+       0,
+       0.4,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "cyl",
+       "pos": [
+        -0.8,
+        0.08,
+        0.5
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        0.3,
+        0.08,
+        0
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      },
+      {
+       "shape": "cyl",
+       "pos": [
+        1.0,
+        0.08,
+        0.8
+       ],
+       "size": [
+        0.45,
+        0.12
+       ],
+       "color": "#f2c230",
+       "glow": 0.6
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "pop",
+     "word": 69
+    },
+    {
+     "type": "drip",
+     "word": 70
+    },
+    {
+     "type": "pop",
+     "word": 71
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "22_one",
+   "cue": 72,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#3a2a3a",
+     "density": 0.008
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       5,
+       14
+      ],
+      "target": [
+       -6,
+       3,
+       -50
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.43999999999999995,
+       4.84,
+       8.879999999999999
+      ],
+      "target": [
+       -6,
+       3,
+       -50
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -52
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -68
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -84
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -100
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -116
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -132
+     ],
+     "size": 0.5,
+     "light": 2
+    }
+   ],
+   "sound": "whoosh",
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -30
+    ],
+    "extent": 80
+   }
+  },
+  {
+   "id": "23_lamps",
+   "cue": 75,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#3a2a3a",
+     "density": 0.008
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       5,
+       10
+      ],
+      "target": [
+       -4,
+       3.5,
+       -70
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.6,
+       4.88,
+       3.5999999999999996
+      ],
+      "target": [
+       -4,
+       3.5,
+       -70
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -52
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -68
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -84
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -100
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -116
+     ],
+     "size": 0.5,
+     "light": 2
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -132
+     ],
+     "size": 0.5,
+     "light": 2
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -4,
+     0,
+     -30
+    ],
+    "extent": 80
+   }
+  },
+  {
+   "id": "24_home",
+   "cue": 77,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#3a2a3a",
+     "density": 0.008
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1,
+       4.6,
+       14
+      ],
+      "target": [
+       0,
+       3.8,
+       -20
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.86,
+       4.4879999999999995,
+       9.239999999999998
+      ],
+      "target": [
+       0,
+       3.8,
+       -20
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      -4
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "happyArcs"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": -100
+      }
+     ],
+     "to": [
+      0,
+      6
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -52
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -68
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -84
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -100
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -116
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -132
+     ],
+     "size": 1.8,
+     "light": 11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "water",
+     "count": 28,
+     "area": [
+      -5,
+      -44,
+      5,
+      -14
+     ],
+     "facing": 0,
+     "walk": 0.7,
+     "walkDir": 0,
+     "mood": "calm",
+     "seed": 3
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -16
+    ],
+    "extent": 60
+   }
+  },
+  {
+   "id": "25_stared",
+   "cue": 81,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#3a2a3a",
+     "density": 0.008
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 47,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.8,
+       13
+      ],
+      "target": [
+       0,
+       3.8,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.72,
+       11.64
+      ],
+      "target": [
+       0,
+       3.8,
+       -4
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "blank"
+      }
+     ],
+     "yaw": 0
+    }
+   ],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -52
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -68
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -84
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -100
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -116
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -132
+     ],
+     "size": 1.8,
+     "light": 11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "fire",
+     "count": 26,
+     "area": [
+      -10,
+      -24,
+      10,
+      -4
+     ],
+     "facing": 0,
+     "mood": "stunned",
+     "seed": 5
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  },
+  {
+   "id": "26_now",
+   "cue": 85,
+   "set": "fireStreet",
+   "look": "NIGHT_EMBER",
+   "lookOverrides": {
+    "fog": {
+     "color": "#3a2a3a",
+     "density": 0.008
+    }
+   },
+   "setParams": {
+    "flames": false
+   },
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.7,
+       8.5
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.7,
+       7.31
+      ],
+      "target": [
+       0,
+       4.7,
+       0
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "leaky",
+     "pos": [
+      0,
+      0
+     ],
+     "faces": [
+      {
+       "f": 0,
+       "v": "smug"
+      },
+      {
+       "word": 91,
+       "v": "deadpan"
+      }
+     ],
+     "yaw": 0,
+     "talk": true
+    }
+   ],
+   "vfx": [
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -4
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -20
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -36
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -52
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -68
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -84
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -100
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -116
+     ],
+     "size": 1.8,
+     "light": 11
+    },
+    {
+     "type": "flame",
+     "pos": [
+      -7.6,
+      2.4,
+      -132
+     ],
+     "size": 1.8,
+     "light": 11
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "water",
+     "count": 18,
+     "area": [
+      -8,
+      -14,
+      8,
+      -7
+     ],
+     "facing": 0,
+     "mood": "cheer",
+     "cheer": 0.6,
+     "seed": 9
+    }
+   ],
+   "sound": "hit",
+   "shadow": {
+    "focus": [
+     0,
+     1,
+     -2
+    ],
+    "extent": 40
+   }
+  }
+ ]
+}
