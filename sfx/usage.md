@@ -18,3 +18,5 @@ This repo is public, so it holds only public-domain (CC0) sounds plus two synthe
 
 Use only the sounds in this table. Any other name makes `build-video.ts`/`mix_audio.py` fail with "sound is not built in".
 Placement rules: pops and hits go on the frame something appears; layers run for the length of the scene; never place the same one-shot twice in a row.
+
+Made for this studio (public domain, generated): `bell` (3.5 s, a big struck bell, give it a `word` or `at`), `bell_hum` (5 s low humming drone, use as a background layer: `"dur": "shot", "gain": -10`).

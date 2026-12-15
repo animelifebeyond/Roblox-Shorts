@@ -1,0 +1,149 @@
+{
+ "pim": {
+  "skin": "#f0c8a0",
+  "hair": {
+   "style": "beanie",
+   "color": "#8a6bd1"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#3fb0c8",
+    "trim": "#f4f4f2"
+   },
+   "sleeves": {
+    "color": "#3fb0c8",
+    "cuff": "#2a8aa0"
+   },
+   "legs": {
+    "color": "#f4f4f2",
+    "shoes": "#8a6bd1"
+   }
+  },
+  "accessories": []
+ },
+ "dot": {
+  "skin": "#e0a878",
+  "hair": {
+   "style": "ponytail",
+   "color": "#d9602a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "jacket",
+    "color": "#c43d3d",
+    "shirt": "#f4f4f2",
+    "trim": "#f2c14e"
+   },
+   "sleeves": {
+    "color": "#c43d3d"
+   },
+   "legs": {
+    "color": "#2e3a5a",
+    "shoes": "#2a2a2e"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "scarf",
+    "color": "#f2c14e",
+    "color2": "#c43d3d"
+   }
+  ]
+ },
+ "gus": {
+  "skin": "#e6bf9c",
+  "hair": {
+   "style": "sidePart",
+   "color": "#d6d6da"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#7a5a42",
+    "trim": "#c9a24a"
+   },
+   "sleeves": {
+    "color": "#7a5a42"
+   },
+   "legs": {
+    "color": "#3a3330",
+    "shoes": "#1a1a1a"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "glasses",
+    "color": "#6b5a3c",
+    "shape": "square"
+   },
+   {
+    "kind": "bowtie",
+    "color": "#a82828"
+   }
+  ]
+ },
+ "baker": {
+  "skin": "#f3d2b0",
+  "hair": {
+   "style": "bald",
+   "color": "#000000"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "plain",
+    "color": "#f4f4f2"
+   },
+   "sleeves": {
+    "color": "#f4f4f2"
+   },
+   "legs": {
+    "color": "#8a8a90",
+    "shoes": "#4a3a2a"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "topHat",
+    "color": "#f4f4f2",
+    "band": "#f4f4f2"
+   },
+   {
+    "kind": "tie",
+    "color": "#d9542c"
+   }
+  ]
+ },
+ "guard": {
+  "skin": "#8d5a3c",
+  "hair": {
+   "style": "bald",
+   "color": "#000000"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2c3e6a",
+    "trim": "#d9b44a"
+   },
+   "sleeves": {
+    "color": "#2c3e6a"
+   },
+   "legs": {
+    "color": "#22283a",
+    "shoes": "#14141a"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "cap",
+    "color": "#2c3e6a",
+    "brim": "#d9b44a"
+   },
+   {
+    "kind": "watch",
+    "color": "#2a2a2e"
+   }
+  ]
+ }
+}

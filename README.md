@@ -33,3 +33,7 @@ This workflow was written without being able to run a full render here, so the f
 - Sounds: only public-domain ones are in the repo (`sfx/credits.json`). Music: put a file at
   `projects/<name>/audio/music.wav` yourself, and only if you have the right to use it.
 - Your own recording: save it as `projects/<name>/audio/narration.wav` and it is used instead of the generated voice.
+
+## First story: town-bell ("Don't Wake The Town Bell")
+Render: Actions > Render short > Run workflow > project `town-bell`, chunks `20`. Voice: default `en-US-GuyNeural`; a child-like voice to try is `en-US-AnaNeural`.
+Check the look first (optional): Actions > Preview stills > project `town-bell`, every `4`, then open `previews/town-bell/sheet.jpg`.
