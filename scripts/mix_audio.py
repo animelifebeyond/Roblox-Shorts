@@ -9,7 +9,7 @@ usage: python mix_audio.py <narration.wav> <words.json> <out.wav> [--music music
   A sound with "dur" is a background layer (rain, fire): the file is looped for that long, in step with the
   video's clock so it runs on unbroken across cuts. "gain" is in dB (0 = default level for its kind).
 Measured on the reference: bed about 6-8 dB under the voice, no detectable tempo, effectively mono, hard stop."""
-import argparse, json, subprocess, wave
+import argparse, glob, json, os, subprocess, wave
 import numpy as np, imageio_ffmpeg
 
 SR = 48000
@@ -17,6 +17,15 @@ ap = argparse.ArgumentParser()
 ap.add_argument("narration"); ap.add_argument("words"); ap.add_argument("out")
 ap.add_argument("--music"); ap.add_argument("--sounds"); ap.add_argument("--bed-db", type=float, default=7.0); ap.add_argument("--sfx-dir", default="sfx")
 a = ap.parse_args()
+
+# Default background music, no flag needed: a music.* file next to the narration (that project only), else music/default.* in the repo.
+# Put an empty file called "nomusic" next to the narration to switch music off for one project.
+if not a.music:
+    pdir = os.path.dirname(os.path.abspath(a.narration))
+    if not os.path.exists(os.path.join(pdir, "nomusic")):
+        for pat in (os.path.join(pdir, "music.*"), os.path.join("music", "default.*")):
+            hit = [h for h in sorted(glob.glob(pat)) if h.lower().endswith((".mp3", ".wav", ".m4a", ".ogg", ".aac", ".flac"))]
+            if hit: a.music = hit[0]; print(f"using music: {hit[0]}"); break
 
 def load(path):
     raw = subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
