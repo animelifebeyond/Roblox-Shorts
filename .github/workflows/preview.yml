@@ -11,6 +11,9 @@ on:
       size:
         description: "Picture size WxH"
         default: "720x1280"
+      every:
+        description: "Render every Nth shot only (1 = all shots, 4 = every fourth). Use 3 or 4 for long stories"
+        default: "1"
 
 permissions:
   contents: write
@@ -53,8 +56,10 @@ jobs:
           python3 - <<PY > frames.txt
           import json
           d=json.load(open("projects/$P/final.json")); start=0
+          E=max(1,int("${{ github.event.inputs.every }}" or 1))
           for i,s in enumerate(d["shots"]["shots"],1):
-              print(i, start + max(0, min(s["frames"]-1, s["frames"]//2))); start += s["frames"]
+              if (i-1) % E == 0: print(i, start + max(0, min(s["frames"]-1, s["frames"]//2)))
+              start += s["frames"]
           PY
           cat frames.txt
           while read I F; do
@@ -66,7 +71,8 @@ jobs:
           N=$(ls out/shot_*.png | wc -l)
           mkdir -p previews/$P
           cp out/shot_*.png previews/$P/
-          ffmpeg -y -v error -pattern_type glob -i 'out/shot_*.png' -vf "scale=360:-1,tile=${N}x1" -frames:v 1 previews/$P/sheet.jpg
+          COLS=6; [ $N -lt 6 ] && COLS=$N; ROWS=$(( (N + COLS - 1) / COLS ))
+          ffmpeg -y -v error -pattern_type glob -i 'out/shot_*.png' -vf "scale=240:-1,tile=${COLS}x${ROWS}" -frames:v 1 previews/$P/sheet.jpg
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -f previews
           git commit -m "Preview stills for $P" || echo "nothing new"
