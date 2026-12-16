@@ -75,6 +75,9 @@ export class Avatar {
     this.setExpression(expression);
   }
 
+  /** the joint groups, for building instanced crowd copies of this avatar */
+  get rig() { return { root: this.root, lean: this.lean, head: this.head, shoulder: this.shoulder, hip: this.hip, headMat: this.headMat }; }
+
   /** hide everything but the head (used by the expression sheet) */
   showOnlyHead() {
     for (const c of this.lean.children) c.visible = c === this.head;

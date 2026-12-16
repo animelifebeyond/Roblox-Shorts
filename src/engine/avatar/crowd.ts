@@ -4,7 +4,10 @@
 // Everything is a function of (frame, seed).
 import * as THREE from "three";
 import { hash01, rng } from "../core/rng";
-import { headGeometry } from "./build";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import type { CharacterDef } from "../../schema/cast";
+import { HAIR_STYLES } from "../../schema/cast";
+import { Avatar } from "./build";
 import { headTexture } from "./outfits";
 
 export const PALETTES: Record<string, { shirts: string[]; legs: string[]; flag: string }> = {
@@ -70,11 +73,11 @@ export const buildCrowd = (spec: CrowdSpec) => {
 
   type Who = {
     x: number; z: number; yaw: number; kind: "walk" | "cheer" | "talk" | "look" | "point" | "idle"; role: number; partner: number;
-    lane: number; s0: number; phase: number; rate: number; spear: boolean; skin: number; face: number; slot: number; i: number;
+    lane: number; s0: number; phase: number; rate: number; spear: boolean; skin: number; face: number; slot: number; i: number; v: number; ks: number;
   };
   const who: Who[] = [];
   const mkWho = (o: Partial<Who>): Who => ({ x: 0, z: 0, yaw: baseYaw, kind: "idle", role: 0, partner: -1, lane: 0, s0: 0, phase: r() * 12, rate: 0.8 + r() * 0.45,
-    spear: r() < (spec.spears ?? 0), skin: Math.floor(r() * SKINS.length), face: Math.floor(r() * faces.length), slot: 0, i: 0, ...o });
+    spear: r() < (spec.spears ?? 0), skin: 0, face: 0, slot: 0, i: 0, v: 0, ks: 1, ...o });
 
   // ---- walkers: one lane each, never two walkers closer than a lane gap
   const alongX = Math.abs(Math.sin(walkYaw)) > Math.abs(Math.cos(walkYaw));
@@ -131,34 +134,59 @@ export const buildCrowd = (spec: CrowdSpec) => {
   }
   who.forEach((w, i) => (w.i = i));
   const n = who.length;
-  const m = (roughness = 0.85) => new THREE.MeshStandardMaterial({ roughness });
-  const mk = (geo: THREE.BufferGeometry, count = n) => {
-    const im = new THREE.InstancedMesh(geo, m(), Math.max(1, count));
-    im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
-    g.add(im);
-    return im;
+  // ---- outfit variants: every member wears one of V complete outfits built by the same avatar code as the main characters
+  // (printed hoodies, jeans, laced shoes, hair styles, glasses, backpacks...). Each variant becomes instanced meshes per body part.
+  const V = Math.min(20, Math.max(6, Math.ceil(n / 2)));
+  const pick = <T,>(a: readonly T[]): T => a[Math.floor(r() * a.length)];
+  const SHOES = ["#f4f4f2", "#2a2a2e", "#d9542c", "#4a3a2a", "#3f8fd2", "#c43d3d"];
+  const mkDef = (): CharacterDef => {
+    const skin = pick(SKINS), sc = pick(pal.shirts), sc2 = pick(pal.shirts), alt = sc2 === sc ? "#f4f4f2" : sc2, roll = r();
+    let torso: any;
+    if (roll < 0.25) torso = { kind: "hoodie", color: sc, trim: "#f4f4f2" };
+    else if (roll < 0.45) torso = { kind: "graphic", color: sc, emblem: pick(["star", "heart", "bolt", "smile", "skull"] as const), emblemColor: alt };
+    else if (roll < 0.6) torso = { kind: "jacket", color: sc, shirt: alt, trim: "#f2c14e" };
+    else if (roll < 0.72) torso = { kind: "overalls", color: "#3a5a8a", shirt: sc };
+    else if (roll < 0.82) torso = { kind: "dress", color: sc, trim: alt };
+    else if (roll < 0.9) torso = { kind: "coat", color: sc, trim: "#c9a24a" };
+    else torso = { kind: "plain", color: sc };
+    const style = pick(HAIR_STYLES), acc: any[] = [], q = r();
+    if (torso.kind === "dress") acc.push({ kind: "skirt", color: torso.color, color2: torso.trim });
+    if (q < 0.2) acc.push({ kind: "glasses", color: "#1f1f24", shape: r() < 0.5 ? "round" : "square" });
+    else if (q < 0.26) acc.push({ kind: "sunglasses" });
+    else if (q < 0.36 && (style === "bald" || style === "buzz")) acc.push({ kind: "cap", color: pick(pal.shirts), brim: "#f4f4f2" });
+    else if (q < 0.44) acc.push({ kind: "headphones", color: pick(pal.shirts) });
+    if (r() < 0.2) acc.push({ kind: "backpack", color: pick(pal.shirts) });
+    if (r() < 0.1) acc.push({ kind: "scarf", color: pick(pal.shirts), color2: "#f4f4f2" });
+    if (r() < 0.14) acc.push({ kind: "watch", color: "#2a2a2e" });
+    return { skin, hair: { style, color: pick(HAIRS) }, outfit: { torso, sleeves: { color: torso.kind === "overalls" ? torso.shirt : torso.color },
+      legs: { color: torso.kind === "dress" ? skin : pick(pal.legs), shoes: pick(SHOES), detail: pick(["plain", "jeans", "cargo", "track", "slacks"] as const) } }, accessories: acc.slice(0, 6) } as CharacterDef;
   };
-  const leg = () => new THREE.BoxGeometry(0.975, 2, 1).translate(0, -1, 0); // pivot at the hip
-  const legL = mk(leg()), legR = mk(leg()), torso = mk(new THREE.BoxGeometry(2, 2, 1));
-  const armL = mk(new THREE.BoxGeometry(1, 2, 1).translate(0.5, -1, 0)), armR = mk(new THREE.BoxGeometry(1, 2, 1).translate(-0.5, -1, 0));
-  const hair = mk(new THREE.SphereGeometry(0.68, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.75, 1));
-  const c = new THREE.Color();
-  who.forEach((w, i) => {
-    const shirt = pal.shirts[Math.floor(r() * pal.shirts.length)], legc = pal.legs[Math.floor(r() * pal.legs.length)];
-    torso.setColorAt(i, c.set(shirt)); armL.setColorAt(i, c.set(shirt)); armR.setColorAt(i, c.set(shirt));
-    legL.setColorAt(i, c.set(legc)); legR.setColorAt(i, c.set(legc));
-    hair.setColorAt(i, c.set(HAIRS[Math.floor(r() * HAIRS.length)]));
-  });
-  // heads: one instanced mesh per (skin, face), so every member has a drawn face and the group can blink
-  const groups = new Map<string, { im: THREE.InstancedMesh; mat: THREE.MeshStandardMaterial; skin: string; face: string; k: number }>();
-  const tally = new Map<string, number>();
-  for (const w of who) { const key = w.skin + ":" + w.face; w.slot = tally.get(key) ?? 0; tally.set(key, w.slot + 1); }
-  let gi = 0;
-  for (const [key, count] of tally) {
-    const [s, f] = key.split(":").map(Number), mat = new THREE.MeshStandardMaterial({ roughness: 0.7, map: headTexture(SKINS[s], faces[f]) });
-    const im = new THREE.InstancedMesh(headGeometry(), mat, count);
-    im.castShadow = true; im.frustumCulled = false; g.add(im);
-    groups.set(key, { im, mat, skin: SKINS[s], face: faces[f], k: gi++ });
+  const REST = { body: new THREE.Matrix4(), legL: new THREE.Matrix4().makeTranslation(0.5, 2, 0), legR: new THREE.Matrix4().makeTranslation(-0.5, 2, 0),
+    armL: new THREE.Matrix4().makeTranslation(1, 4, 0), armR: new THREE.Matrix4().makeTranslation(-1, 4, 0), head: new THREE.Matrix4().makeTranslation(0, 3.96, 0) };
+  type Joint = keyof typeof REST;
+  const memberCount = new Array(V).fill(0);
+  who.forEach((w) => { w.v = Math.floor(r() * V); w.slot = memberCount[w.v]++; w.ks = r() < 0.14 ? 0.78 + r() * 0.06 : 0.95 + r() * 0.1; });
+  type Variant = { parts: { joint: Joint; im: THREE.InstancedMesh }[]; headMat: THREE.MeshStandardMaterial; skin: string; face: string; k: number };
+  const variants: (Variant | null)[] = [];
+  for (let v = 0; v < V; v++) {
+    if (!memberCount[v]) { variants.push(null); continue; }
+    const def = mkDef(), face = pick(faces), av = new Avatar(def, face), rig = av.rig;
+    av.root.updateMatrixWorld(true);
+    const J: Record<Joint, THREE.Object3D> = { body: rig.lean, legL: rig.hip.L, legR: rig.hip.R, armL: rig.shoulder.L, armR: rig.shoulder.R, head: rig.head };
+    const jointOf = (o: THREE.Object3D): Joint => { for (let p = o.parent; p; p = p.parent) for (const k of ["head", "legL", "legR", "armL", "armR"] as Joint[]) if (J[k] === p) return k; return "body"; };
+    const merge = new Map<string, { joint: Joint; mat: THREE.Material; geos: THREE.BufferGeometry[] }>();
+    const parts: { joint: Joint; im: THREE.InstancedMesh }[] = [];
+    const make = (joint: Joint, geo: THREE.BufferGeometry, mat: THREE.Material | THREE.Material[]) => {
+      const im = new THREE.InstancedMesh(geo, mat, memberCount[v]); im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; g.add(im); parts.push({ joint, im });
+    };
+    av.root.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const joint = jointOf(o), rel = new THREE.Matrix4().copy(J[joint].matrixWorld).invert().multiply(o.matrixWorld), geo = o.geometry.clone().applyMatrix4(rel);
+      if (Array.isArray(o.material)) make(joint, geo, o.material);
+      else { const key = joint + o.material.uuid; if (!merge.has(key)) merge.set(key, { joint, mat: o.material, geos: [] }); merge.get(key)!.geos.push(geo.index ? geo.toNonIndexed() : geo); }
+    });
+    for (const m of merge.values()) { const mg = mergeGeometries(m.geos.map((x) => { const y = x.clone(); for (const k of Object.keys(y.attributes)) if (!["position", "normal", "uv"].includes(k)) y.deleteAttribute(k); return y; })); if (mg) make(m.joint, mg, m.mat); }
+    variants.push({ parts, headMat: rig.headMat, skin: def.skin, face, k: v });
   }
   // spears: pole + square flag, standing beside the carrier
   const carriers = who.filter((w) => w.spear && w.kind !== "walk");
@@ -174,17 +202,11 @@ export const buildCrowd = (spec: CrowdSpec) => {
     for (const im of [poles, flags, tips]) { im.castShadow = true; im.frustumCulled = false; g.add(im); }
   }
 
-  const base = new THREE.Matrix4(), local = new THREE.Matrix4(), rot = new THREE.Matrix4(), out = new THREE.Matrix4();
+  const base = new THREE.Matrix4(), tmp = new THREE.Matrix4(), rx = new THREE.Matrix4(), ry = new THREE.Matrix4();
   const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), vp = new THREE.Vector3(), vs = new THREE.Vector3(), AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
-  const put = (im: THREE.InstancedMesh, i: number, x: number, y: number, z: number, rx = 0) => {
-    local.makeTranslation(x, y, z);
-    if (rx) local.multiply(rot.makeRotationX(rx));
-    im.setMatrixAt(i, out.multiplyMatrices(base, local));
-  };
-  /** head and hair turn about the neck (ry), nod (rx), and the hair sits dy above the head origin */
-  const putHead = (im: THREE.InstancedMesh, i: number, dy: number, ry: number, rx: number) => {
-    local.makeTranslation(0, 3.96, 0).multiply(rot.makeRotationY(ry)).multiply(rot.makeRotationX(rx)).multiply(rot.makeTranslation(0, dy, 0));
-    im.setMatrixAt(i, out.multiplyMatrices(base, local));
+  const JM: Record<Joint, THREE.Matrix4> = { body: new THREE.Matrix4(), legL: new THREE.Matrix4(), legR: new THREE.Matrix4(), armL: new THREE.Matrix4(), armR: new THREE.Matrix4(), head: new THREE.Matrix4() };
+  const joint = (k: Joint, a = 0, b = 0) => { // base * rest * rotateY(b) * rotateX(a)
+    tmp.multiplyMatrices(base, REST[k]); if (b) tmp.multiply(ry.makeRotationY(b)); if (a) tmp.multiply(rx.makeRotationX(a)); JM[k].copy(tmp);
   };
   const pos: [number, number][] = who.map((w) => [w.x, w.z]);
   const TAU = Math.PI * 2;
@@ -224,23 +246,19 @@ export const buildCrowd = (spec: CrowdSpec) => {
         }
       }
       qa.setFromAxisAngle(AY, yaw); if (lean) { qb.setFromAxisAngle(AX, lean); qa.multiply(qb); }
-      base.compose(vp.set(x, bob * sc, z), qa, vs.set(sc, sc, sc));
-      put(legL, w.i, 0.5, 2, 0, -swing); put(legR, w.i, -0.5, 2, 0, swing);
-      put(torso, w.i, 0, 3, 0);
-      put(armL, w.i, 1, 4, 0, -up); put(armR, w.i, -1, 4, 0, -upR);
-      putHead(hair, w.i, 0.76, hy, hx);
-      putHead(groups.get(w.skin + ":" + w.face)!.im, w.slot, 0, hy, hx);
+      const s = sc * w.ks; base.compose(vp.set(x, bob * s, z), qa, vs.set(s, s, s));
+      joint("body"); joint("legL", -swing); joint("legR", swing); joint("armL", -up); joint("armR", -upR); joint("head", hx, hy);
+      for (const part of variants[w.v]!.parts) part.im.setMatrixAt(w.slot, JM[part.joint]);
       pos[w.i][0] = x; pos[w.i][1] = z;
     }
-    for (const im of [legL, legR, torso, armL, armR, hair]) im.instanceMatrix.needsUpdate = true;
     const k = Math.ceil(f);
-    for (const grp of groups.values()) {
-      grp.im.instanceMatrix.needsUpdate = true;
-      // each face group blinks on its own schedule: 3 frames shut about every 2.5 to 4 seconds
-      const period = 75 + Math.floor(hash01(grp.k * 13 + 5, seed) * 45), off = Math.floor(hash01(grp.k * 7 + 1, seed) * period);
-      const blink = ((k + off) % period) < 3;
-      const map = headTexture(grp.skin, grp.face, blink ? { blink: true } : undefined);
-      if (grp.mat.map !== map) { grp.mat.map = map; grp.mat.needsUpdate = true; }
+    for (const va of variants) {
+      if (!va) continue;
+      for (const part of va.parts) part.im.instanceMatrix.needsUpdate = true;
+      // each outfit group blinks on its own schedule: 3 frames shut about every 2.5 to 4 seconds
+      const period = 75 + Math.floor(hash01(va.k * 13 + 5, seed) * 45), off = Math.floor(hash01(va.k * 7 + 1, seed) * period);
+      const map = headTexture(va.skin, va.face, ((k + off) % period) < 3 ? { blink: true } : undefined);
+      if (va.headMat.map !== map) { va.headMat.map = map; va.headMat.needsUpdate = true; }
     }
   };
   update(0);

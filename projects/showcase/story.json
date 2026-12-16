@@ -558,6 +558,120 @@
      "seed": 12
     }
    ]
+  },
+  {
+   "id": "7_street_real",
+   "cue": 13,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       16,
+       6.5,
+       30
+      ],
+      "target": [
+       16,
+       4,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       16.0,
+       6.375,
+       28.599999999999998
+      ],
+      "target": [
+       16,
+       4,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 60
+   }
+  },
+  {
+   "id": "8_crowd_closeup",
+   "cue": 17,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       4.6,
+       13
+      ],
+      "target": [
+       0,
+       3.4,
+       1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.539999999999999,
+       12.399999999999999
+      ],
+      "target": [
+       0,
+       3.4,
+       1
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 60
+   },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 9,
+     "area": [
+      -6,
+      -3,
+      6,
+      6
+     ],
+     "focus": [
+      0,
+      -6
+     ],
+     "pairs": 0.5,
+     "seed": 21,
+     "walk": 0,
+     "sep": 3.1
+    }
+   ]
   }
  ]
 }

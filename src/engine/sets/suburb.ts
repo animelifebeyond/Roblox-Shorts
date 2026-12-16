@@ -4,7 +4,9 @@
 // pitch wider than the widest house, trees stand in the gaps. Fake contact shadows ground everything.
 import * as THREE from "three";
 import { rng } from "../core/rng";
+import { cyl } from "./kit";
 import { makeCanvas, scatterStrokes, toTexture } from "../tex/textures";
+import { addSuburbDetail, asphaltTex, DRIVEWAYS, pavementTex } from "./suburbPlus";
 
 export type SuburbParams = {
   seed: number;
@@ -171,7 +173,7 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   bg.setAttribute("color", new THREE.BufferAttribute(new Float32Array([0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.1, 1.1, 1.1]), 3));
   bg.setIndex([0, 1, 3, 0, 3, 2, 2, 3, 4]); bg.computeVertexNormals();
   const [ax0, az0, ax1, az1] = P.lawn.area, blades: THREE.Matrix4[] = [], cols: THREE.Color[] = [];
-  const free = (x: number, z: number) => !P.clear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr) && !(P.path && Math.abs(x - P.path.x) < 2.3 && z < P.path.z0 && z > P.path.z1);
+  const free = (x: number, z: number) => !P.clear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr) && !(P.path && Math.abs(x - P.path.x) < 2.3 && z < P.path.z0 && z > P.path.z1) && !DRIVEWAYS.some((d) => Math.abs(x - d) < 3.6);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
   for (let i = 0, tries = 0; i < P.lawn.blades && tries < P.lawn.blades; tries++) {
     const cx = ax0 + r() * (ax1 - ax0), cz = az0 + r() * (az1 - az0);
@@ -202,8 +204,14 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   for (let i = 0; i < count; i++) house(root, x0 + pitch * (i + 0.5), z, Math.min(14 + r() * 2.5, pitch - 4), colors[i % colors.length], shutters[i % shutters.length], P, r);
   for (const [tx, tz, ts] of P.trees) tree(root, tx, tz, ts, r);
   // pavement, kerb, road, mailboxes, a lamp post
-  box(900, 0.3, 4, std("#c2c0ba", 0.95), 0, 0.15, 13.5, root); box(900, 0.34, 0.35, std("#a8a6a0", 0.95), 0, 0.17, 15.6, root);
-  if (P.road) { box(900, 0.1, 30, std("#4b4e54", 0.95), 0, 0.05, 31, root); for (let x = -100; x < 100; x += 8) box(3.4, 0.02, 0.35, std("#e8d36a", 0.9), x, 0.11, 31, root); }
+  box(900, 0.3, 4, std("#ffffff", 0.95, { map: pavementTex() }), 0, 0.15, 13.5, root); box(900, 0.34, 0.35, std("#a8a6a0", 0.95), 0, 0.17, 15.6, root);
+  if (P.road) {
+    box(900, 0.1, 30, std("#ffffff", 0.95, { map: asphaltTex() }), 0, 0.05, 31, root);
+    for (let x = -100; x < 100; x += 8) box(3.4, 0.02, 0.35, std("#e8d36a", 0.9), x, 0.11, 31, root);
+    for (const zz of [17.4, 44.6]) box(900, 0.02, 0.25, std("#f2f0e8", 0.9), 0, 0.11, zz, root);
+    for (const mx of [-12, 26]) cyl(root, 1.1, 1.1, 0.04, std("#3a3a3e", 0.6), mx, 0.12, 24, 18);
+  }
+  addSuburbDetail(root, P.glow);
   for (const mx of [-16, 4, 24]) { box(0.2, 2.2, 0.2, std("#4a3a2a", 1), mx, 1.1, 11.6, root); box(0.9, 0.7, 1.4, std("#2d3a5a", 0.6), mx, 2.4, 11.6, root); }
   const lampX = -6; box(0.3, 8, 0.3, std("#2a2a30", 0.6), lampX, 4, 12.2, root);
   box(1.3, 0.9, 1.3, std("#fff2c0", 0.4, { emissive: new THREE.Color("#ffe9a0"), emissiveIntensity: 0.25 + P.glow * 2 }), lampX, 8.3, 12.2, root);
