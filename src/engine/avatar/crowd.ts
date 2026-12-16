@@ -80,16 +80,18 @@ export const buildCrowd = (spec: CrowdSpec) => {
   const alongX = Math.abs(Math.sin(walkYaw)) > Math.abs(Math.cos(walkYaw));
   const L = alongX ? W : D, P = alongX ? D : W, a0 = alongX ? x0 : z0, p0 = alongX ? z0 : x0;
   const dirSign = (alongX ? Math.sign(Math.sin(walkYaw)) : Math.sign(Math.cos(walkYaw))) || 1;
-  const nl = Math.max(1, Math.floor(P / 3.4) + 1);
-  const lanes: { p: number; sign: number; speed: number }[] = [];
-  for (let j = 0; j < nl; j++) {
-    const p = nl === 1 ? p0 + P / 2 : p0 + (P * j) / (nl - 1);
-    const pc = (a: [number, number, number]) => (alongX ? a[1] : a[0]);
-    if (avoid.some((a) => Math.abs(p - pc(a)) < a[2] + 1.3)) continue;
-    lanes.push({ p, sign: dirSign * (spec.bothWays && j % 2 ? -1 : 1), speed: speed * (0.9 + 0.2 * hash01(j, seed)) });
-  }
+  // as few lanes as the walkers need, laid along the far edge of the rectangle so standing people keep the rest of the ground
+  const maxLanes = Math.max(1, Math.floor(Math.max(0, P - 2.4) / 3.4) + 1);
   const perLane = Math.max(1, Math.floor(L / 4.6));
-  const wantWalk = Math.round(spec.count * (spec.walk ?? 0)), nWalk = lanes.length ? Math.min(wantWalk, lanes.length * perLane) : 0;
+  const wantWalk = Math.round(spec.count * (spec.walk ?? 0));
+  const need = wantWalk > 0 ? Math.min(maxLanes, Math.ceil(wantWalk / perLane)) : 0;
+  const lanes: { p: number; sign: number; speed: number }[] = [];
+  for (let j = 0; j < maxLanes && lanes.length < need; j++) {
+    const p = Math.max(p0 + 0.6, p0 + P - 1.2 - j * 3.4), pc = (a: [number, number, number]) => (alongX ? a[1] : a[0]);
+    if (avoid.some((a) => Math.abs(p - pc(a)) < a[2] + 1.3)) continue;
+    lanes.push({ p, sign: dirSign * (spec.bothWays && lanes.length % 2 ? -1 : 1), speed: speed * (0.9 + 0.2 * hash01(j, seed)) });
+  }
+  const nWalk = lanes.length ? Math.min(wantWalk, lanes.length * perLane) : 0;
   const laneCount = lanes.map((_, j) => Math.floor(nWalk / lanes.length) + (j < nWalk % lanes.length ? 1 : 0));
   const used = lanes.filter((_, j) => laneCount[j] > 0);   // only lanes that really carry walkers keep ground free
   const usedCount = laneCount.filter((k) => k > 0);

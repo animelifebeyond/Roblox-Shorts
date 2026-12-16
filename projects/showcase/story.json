@@ -1,0 +1,563 @@
+{
+ "audio": "audio/showcase.wav",
+ "names": [],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "1_lineup_a",
+   "cue": 0,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       4.6,
+       26.780968859221563
+      ],
+      "target": [
+       0.0,
+       3.7,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.555,
+       25.541920416260485
+      ],
+      "target": [
+       0.0,
+       3.7,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "ava",
+     "pos": [
+      -4.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "ben",
+     "pos": [
+      -1.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "cora",
+     "pos": [
+      1.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "dex",
+     "pos": [
+      4.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     2
+    ],
+    "extent": 30
+   },
+   "setParams": {
+    "clear": [
+     [
+      -4.5,
+      2,
+      2.2
+     ],
+     [
+      -1.5,
+      2,
+      2.2
+     ],
+     [
+      1.5,
+      2,
+      2.2
+     ],
+     [
+      4.5,
+      2,
+      2.2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2_lineup_b",
+   "cue": 2,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       4.6,
+       26.780968859221563
+      ],
+      "target": [
+       0.0,
+       3.7,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.555,
+       25.541920416260485
+      ],
+      "target": [
+       0.0,
+       3.7,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "eli",
+     "pos": [
+      -4.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "finn",
+     "pos": [
+      -1.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "gigi",
+     "pos": [
+      1.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "hana",
+     "pos": [
+      4.5,
+      2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     2
+    ],
+    "extent": 30
+   },
+   "setParams": {
+    "clear": [
+     [
+      -4.5,
+      2,
+      2.2
+     ],
+     [
+      -1.5,
+      2,
+      2.2
+     ],
+     [
+      1.5,
+      2,
+      2.2
+     ],
+     [
+      4.5,
+      2,
+      2.2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "3_crowd_stands",
+   "cue": 4,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       6,
+       30
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       5.85,
+       28.4
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 60
+   },
+   "vfx": [
+    {
+     "type": "gnome",
+     "pos": [
+      0,
+      0,
+      -3
+     ],
+     "rotY": 0,
+     "pedestal": true
+    }
+   ],
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 30,
+     "area": [
+      -14,
+      -6,
+      14,
+      10
+     ],
+     "focus": [
+      0,
+      -3
+     ],
+     "pairs": 0.4,
+     "seed": 5,
+     "walk": 0
+    }
+   ]
+  },
+  {
+   "id": "4_crowd_walks",
+   "cue": 6,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0,
+       5,
+       28
+      ],
+      "target": [
+       0,
+       3,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       4.9,
+       26.7
+      ],
+      "target": [
+       0,
+       3,
+       2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     4
+    ],
+    "extent": 70
+   },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 34,
+     "area": [
+      -34,
+      -2,
+      34,
+      10
+     ],
+     "walk": 0.9,
+     "walkDir": 90,
+     "bothWays": true,
+     "seed": 8
+    }
+   ]
+  },
+  {
+   "id": "5_contact_shadows",
+   "cue": 9,
+   "set": "suburb",
+   "look": "DAY_SUBURB",
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.5,
+       3.6,
+       6.5
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.3249999999999997,
+       3.5700000000000003,
+       6.074999999999999
+      ],
+      "target": [
+       0,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "ava",
+     "pos": [
+      -2.6,
+      3
+     ],
+     "yaw": 25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    },
+    {
+     "character": "gigi",
+     "pos": [
+      2.6,
+      3
+     ],
+     "yaw": -25,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     1
+    ],
+    "extent": 24
+   },
+   "vfx": [
+    {
+     "type": "gnome",
+     "pos": [
+      0,
+      0,
+      -3
+     ],
+     "rotY": 0,
+     "pedestal": true
+    }
+   ],
+   "ao": {
+    "radius": 2.5,
+    "intensity": 0.9
+   }
+  },
+  {
+   "id": "6_village_square",
+   "cue": 11,
+   "set": "fireCourtyard",
+   "look": "DAY_SUN",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -4,
+       6,
+       30
+      ],
+      "target": [
+       2,
+       3,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3.6999999999999993,
+       5.85,
+       28.4
+      ],
+      "target": [
+       2,
+       3,
+       -2
+      ],
+      "ease": "linear"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     0
+    ],
+    "extent": 70
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 32,
+     "area": [
+      -18,
+      -10,
+      18,
+      8
+     ],
+     "walk": 0.25,
+     "walkDir": 90,
+     "focus": [
+      0,
+      -6
+     ],
+     "pairs": 0.35,
+     "seed": 12
+    }
+   ]
+  }
+ ]
+}
