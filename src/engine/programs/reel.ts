@@ -28,7 +28,9 @@ type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: numb
 const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>): Built => {
   const scene = new THREE.Scene();
   const camera = e.makeCamera(spec.camera.fov ?? 47);
-  const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+  const look0 = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
+  // optional per-shot ambient occlusion (contact shadows in creases and under feet), e.g. "ao": { "radius": 2.5, "intensity": 0.9 }
+  const look = (spec.ao ? { ...look0, post: { ...look0.post, ao: spec.ao } } : look0) as ReturnType<typeof looks.get>;
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
@@ -83,7 +85,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
   });
   const crowds = (spec.crowds ?? []).map((c, k) => {
-    const built = buildCrowd({ ...c, seed: c.seed ?? seed + k });
+    // keep the crowd out of the characters and the gnome of this shot
+    const avoid: [number, number, number][] = [...(c.avoid ?? [])];
+    for (const ac of spec.actors ?? []) for (const pt of [ac.pos, ...(((ac as any).path ?? []) as any[]).map((kk) => kk.pos)]) if (pt) avoid.push([pt[0], pt[1], 2.4]);
+    for (const v of (spec.vfx ?? []) as any[]) if (v.type === "gnome" && v.pos) avoid.push([v.pos[0], v.pos[2], v.pedestal ? 3.2 : 1.8]);
+    const built = buildCrowd({ ...c, avoid, seed: c.seed ?? seed + k });
     scene.add(built.object);
     return built;
   });

@@ -47,12 +47,16 @@ export const shotSpec = z.object({
   /** effects: { type: "embers" | "flame" | "fireballs" | "rain" | "steam" | "water", ...parameters } */
   vfx: z.array(z.object({ type: z.string() }).passthrough()).optional(),
   crowds: z.array(z.object({
-    palette: z.enum(["fire", "water"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    palette: z.enum(["fire", "water", "town", "cozy"]), count: z.number().int().min(1).max(2000), area: z.tuple([z.number(), z.number(), z.number(), z.number()]),
     facing: z.number().optional(), cheer: z.number().min(0).max(1).optional(), spears: z.number().min(0).max(1).optional(), seed: z.number().optional(),
     mood: z.string().optional(), walk: z.number().min(0).max(1).optional(), walkDir: z.number().optional(), bothWays: z.boolean().optional(), speed: z.number().optional(), run: z.boolean().optional(),
+    focus: z.tuple([z.number(), z.number()]).optional(), pairs: z.number().min(0).max(1).optional(), sep: z.number().optional(),
+    avoid: z.array(z.tuple([z.number(), z.number(), z.number()])).optional(),
   }).strict()).optional(),
   /** per-shot overrides of the look preset (merged per top-level key: sky, fog, lights, post) */
   lookOverrides: z.record(z.unknown()).optional(),
+  /** ambient occlusion on this shot: radius in studs (2 to 3 works well), intensity 0..1. Slower to render, adds soft contact shadows */
+  ao: z.object({ radius: z.number(), intensity: z.number() }).strict().optional(),
   /** "auto" (default) blurs frames where the camera turns or travels fast; "off"; or explicit local frame ranges */
   motionBlur: z.union([z.literal("auto"), z.literal("off"), z.array(z.tuple([z.number(), z.number()]))]).optional(),
   /** local frame shown on the shot's first frame (default 0). Storyboards use it to show one chosen frame per shot */

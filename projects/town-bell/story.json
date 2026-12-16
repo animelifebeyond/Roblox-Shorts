@@ -7335,16 +7335,15 @@
      "palette": "fire",
      "count": 36,
      "area": [
-      -6,
       -8,
-      4,
-      2
+      -34,
+      8,
+      14
      ],
      "seed": 7,
      "walk": 1,
      "walkDir": 0,
-     "run": true,
-     "speed": 1
+     "run": true
     }
    ],
    "shadow": {
@@ -7592,17 +7591,18 @@
    "crowds": [
     {
      "palette": "fire",
-     "count": 50,
+     "count": 40,
      "area": [
-      -4,
-      4,
-      14,
-      16
+      -30,
+      2,
+      30,
+      14
      ],
      "seed": 9,
      "walk": 1,
      "walkDir": 270,
-     "run": true
+     "run": true,
+     "bothWays": false
     }
    ],
    "shadow": {

@@ -17,7 +17,7 @@ export type TorsoPrint =
 export type Outfit = {
   torso: TorsoPrint;
   sleeves?: { color: string; length?: number; cuff?: string }; // length 0..1 of the arm covered (default 1); cuff = varsity-style striped cuff colour
-  legs: { color: string; length?: number; shoes?: string }; // length < 1 = shorts (rest is skin)
+  legs: { color: string; length?: number; shoes?: string; detail?: "plain" | "jeans" | "cargo" | "track" | "slacks" }; // length < 1 = shorts (rest is skin)
 };
 
 const cache = new Map<string, THREE.Texture>();
@@ -147,7 +147,36 @@ export const legSide = (o: Outfit, skin: string) =>
     const len = o.legs.length ?? 1;
     g.fillStyle = skin; g.fillRect(0, 0, 128, 256);
     g.fillStyle = o.legs.color; g.fillRect(0, 0, 128, 256 * len);
-    g.fillStyle = o.legs.shoes ?? "#0c0a0e"; g.fillRect(0, 256 * 0.9, 128, 256 * 0.1);
+    const d = o.legs.detail ?? "plain", Hh = 256 * len;
+    const shade = g.createLinearGradient(0, 0, 128, 0); shade.addColorStop(0, "rgba(0,0,0,0.22)"); shade.addColorStop(0.25, "rgba(0,0,0,0)"); shade.addColorStop(0.8, "rgba(0,0,0,0)"); shade.addColorStop(1, "rgba(0,0,0,0.16)");
+    g.fillStyle = shade; g.fillRect(0, 0, 128, Hh);
+    g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, 0, 128, 7);                                  // waistband shadow
+    if (len > 0.5) {
+      const stitch = (x1: number, y1: number, x2: number, y2: number) => { g.strokeStyle = "rgba(255,255,255,0.4)"; g.lineWidth = 1.6; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.setLineDash([]); };
+      if (d === "jeans") {
+        stitch(7, 8, 7, 226); stitch(121, 8, 121, 226);
+        g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 2; g.beginPath(); g.moveTo(14, 12); g.quadraticCurveTo(26, 74, 62, 70); g.stroke();      // front pocket
+        stitch(16, 14, 28, 66); stitch(22, 70, 58, 66);
+        const fade = g.createLinearGradient(0, 110, 0, 190); fade.addColorStop(0, "rgba(255,255,255,0)"); fade.addColorStop(0.5, "rgba(255,255,255,0.14)"); fade.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = fade; g.fillRect(0, 110, 128, 80); // worn knee
+        g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, 214, 128, 3); stitch(0, 220, 128, 220);                                                  // turned-up hem
+      } else if (d === "cargo") {
+        g.fillStyle = "rgba(0,0,0,0.18)"; g.fillRect(14, 96, 100, 62); g.strokeStyle = "rgba(0,0,0,0.4)"; g.lineWidth = 2; g.strokeRect(14, 96, 100, 62); g.fillStyle = "rgba(0,0,0,0.28)"; g.fillRect(14, 96, 100, 18);
+        g.fillStyle = "#c9b27a"; g.beginPath(); g.arc(64, 108, 4, 0, Math.PI * 2); g.fill(); stitch(7, 8, 7, 226); stitch(121, 8, 121, 226);
+        g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, 205, 128, 12);
+      } else if (d === "track") {
+        g.fillStyle = "#f2efec"; g.fillRect(16, 7, 7, Hh - 7); g.fillRect(105, 7, 7, Hh - 7); g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(0, 208, 128, 9);
+      } else if (d === "slacks") {
+        g.fillStyle = "rgba(0,0,0,0.16)"; g.fillRect(63, 7, 2, 210); g.fillStyle = "rgba(255,255,255,0.1)"; g.fillRect(65, 7, 2, 210);
+        g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, 212, 128, 5);
+      }
+    }
+    // shoe: upper, toe cap, laces, sole with a dark seam above it
+    const sy = 256 * 0.9, sh = o.legs.shoes ?? "#0c0a0e";
+    g.fillStyle = sh; g.fillRect(0, sy, 128, 256 - sy);
+    g.fillStyle = "rgba(255,255,255,0.14)"; g.fillRect(0, sy, 128, 4);
+    g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, sy + 14, 128, 6);
+    g.fillStyle = "rgba(255,255,255,0.75)"; for (let i = 0; i < 3; i++) g.fillRect(40, sy + 6 + i * 5, 48, 1.6);
+    g.fillStyle = "#efede8"; g.fillRect(0, 248, 128, 8); g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, 246.5, 128, 1.5);
   });
 
 /**

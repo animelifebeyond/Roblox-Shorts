@@ -22,3 +22,13 @@ Houses face +Z at z=-26, pitch 20 wide (centres x = -30, -10, 10, 30); path lead
 
 ## Collisions
 `build-video.ts` prints WARNING lines when characters or the gnome stand inside each other. Keep characters at least 2.3 studs apart.
+
+## Added later
+- Hair styles: messy, afro, pigtails, mohawk, braid, buzz, topknot, fringeBob (plus the older ones).
+- Legs `detail`: plain, jeans (stitching, pockets, worn knees, turned-up hem), cargo (pocket with flap), track (side stripes), slacks (crease). Every shoe now has a sole, laces and a seam.
+- Crowds: palettes fire, water, town (modern clothes), cozy (village colours). Members never stand inside each other, in a walking lane, or inside this shot's characters or gnome.
+  Standing members breathe, shift their weight, look around, chat in pairs (taking turns to talk and gesture) or point; `focus: [x, z]` makes the crowd turn towards a spot; `pairs` 0..1 sets how many chat; `sep` sets the spacing (default 2.9).
+  Walkers keep to lanes 3.4 studs apart and loop round at the ends of the rectangle, so make the rectangle longer than the picture. `walk: 1, walkDir: 90` walks along x; `bothWays: true` alternates lane directions.
+- Shot field `"ao": {"radius": 2.5, "intensity": 0.9}` turns on ambient occlusion (soft contact shadows). It is slower to render.
+- `scripts/crowd_check.ts` and `scripts/vfx_smoke.ts` check a story: `npx tsx scripts/crowd_check.ts projects/<name>`.
+- Set kit: `src/engine/sets/kit.ts` has textures (planks, stone blocks, cobble, plaster, roof tiles, floor tiles, stripes) and props (window, door, awning, sign, lamppost, bench, crate, barrel, planter, fence, bunting, clutter) for building one detailed set per story.
