@@ -7,6 +7,7 @@ import type { CharacterDef } from "../../schema/cast";
 import type { Pose } from "../anim/clips";
 import { faceKey, type FaceOpts } from "./faces";
 import { addAccessories } from "./accessories";
+import { roundedBox } from "./rounded";
 import { buildHair } from "./hair";
 import { armSide, headTexture, legSide, torsoFront, torsoSide } from "./outfits";
 
@@ -21,9 +22,9 @@ export const headGeometry = () => {
   HEAD.computeVertexNormals();
   return HEAD;
 };
-const LIMB = new THREE.BoxGeometry(1, 2, 1);
-const LEG = new THREE.BoxGeometry(0.975, 2, 1); // the two legs touch; a hairline gap reads as the seam
-const TORSO = new THREE.BoxGeometry(2, 2, 1);
+const LIMB = roundedBox(1, 2, 1, 0.07);
+const LEG = roundedBox(0.975, 2, 1, 0.07); // the two legs touch; a hairline gap reads as the seam
+const TORSO = roundedBox(2, 2, 1, 0.07);
 const ROUGH = 0.85; // avatars are matte: no visible specular in the reference
 const mat = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: ROUGH, metalness: 0, ...o });
 const d2r = Math.PI / 180;

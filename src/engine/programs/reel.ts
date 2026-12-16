@@ -17,6 +17,7 @@ import { vfx } from "../vfx";
 import { hash01 } from "../core/rng";
 import type { Mouth } from "../avatar/faces";
 
+const smoothstep = (x: number) => x * x * (3 - 2 * x);
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
@@ -30,7 +31,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const camera = e.makeCamera(spec.camera.fov ?? 47);
   const look0 = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
   // optional per-shot ambient occlusion (contact shadows in creases and under feet), e.g. "ao": { "radius": 2.5, "intensity": 0.9 }
-  const look = (spec.ao ? { ...look0, post: { ...look0.post, ao: spec.ao } } : look0) as ReturnType<typeof looks.get>;
+  const look = (spec.ao || spec.dof ? { ...look0, post: { ...look0.post, ...(spec.ao ? { ao: spec.ao } : {}), ...(spec.dof ? { dof: { aperture: spec.dof.aperture, maxblur: spec.dof.maxblur } } : {}) } } : look0) as ReturnType<typeof looks.get>;
   const focus = spec.actors[0] ? new THREE.Vector3(spec.actors[0].pos[0], 2, spec.actors[0].pos[1]) : new THREE.Vector3(0, 2, 0);
   applyLook(scene, look, spec.shadow ? new THREE.Vector3(...spec.shadow.focus) : focus, spec.shadow?.extent ?? 14);
   const setFx = sets.get(spec.set)(scene, spec.setParams ?? {}, index * 7919 + 13) ?? [];
@@ -98,10 +99,28 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const [x, z, dist, heading] = at(local);
       av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
+      let first = true;
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
         const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
-        Object.assign(pose, evalClip(c.clip, t));
+        // a new clip eases in from whatever the body was doing (3 frames), so gestures never pop between poses
+        const np = evalClip(c.clip, t), w = first ? 1 : smoothstep(Math.min(1, (local - c.at) / 3));
+        for (const kk of Object.keys(np)) pose[kk] = (pose[kk] ?? 0) + (np[kk] - (pose[kk] ?? 0)) * w;
+        first = false;
+      }
+      // life layer: breathing, weight shift, tiny head drift and arm sway, different for every character, always on
+      {
+        const t = local / 30, ph = hash01(ai * 41 + 7, seed) * 6.283, S = Math.sin, T = 6.283;
+        pose.torsoPitch = (pose.torsoPitch ?? 0) + 0.9 * S(T * 0.25 * t + ph);
+        pose.headYaw = (pose.headYaw ?? 0) + 3.2 * S(T * 0.07 * t + ph * 1.3) + 1.4 * S(T * 0.17 * t + ph);
+        pose.headPitch = (pose.headPitch ?? 0) + 1.2 * S(T * 0.11 * t + ph * 2);
+        pose["L.shoulderPitch"] = (pose["L.shoulderPitch"] ?? 0) + 1.6 * S(T * 0.22 * t + ph);
+        pose["R.shoulderPitch"] = (pose["R.shoulderPitch"] ?? 0) + 1.6 * S(T * 0.22 * t + ph + 1.2);
+        pose.rootY = (pose.rootY ?? 0) + 0.02 * S(T * 0.25 * t + ph);
+      }
+      if (a.lookAt) { // head turns towards the chosen ground point
+        const rel = Math.atan2(a.lookAt[0] - x, a.lookAt[1] - z) - heading, wrapped = Math.atan2(Math.sin(rel), Math.cos(rel));
+        pose.headYaw = (pose.headYaw ?? 0) + Math.max(-55, Math.min(55, (wrapped * 180) / Math.PI)) * 0.85;
       }
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
@@ -110,9 +129,15 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       const period = 78 + Math.floor(hash01(ai * 17 + 3, seed) * 44), off = Math.floor(hash01(ai * 29 + 11, seed) * period);
       const blink = a.blink !== false && ((k + off) % period) < 3;
       av.setPose(pose);
+      av.root.rotation.y = heading + ((pose.rootYaw ?? 0) * Math.PI) / 180;
       av.setExpression(a.faces?.length ? evalStep(a.faces, k) : "neutralTalk", mouth || blink || a.look ? { mouth, blink, look: a.look } : undefined);
     });
     evalCamera(camera, spec.camera, local, seed);
+    if (spec.dof) {   // keep the chosen character (or a fixed distance) in focus
+      const who = actors[spec.dof.subject ?? 0];
+      if (spec.dof.focus) camera.userData.focus = spec.dof.focus;
+      else if (who) { const [fx, fz] = who.at(local); camera.userData.focus = camera.position.distanceTo(new THREE.Vector3(fx, 3.9, fz)); }
+    }
     for (const c of crowds) c.update(local);
     for (const v of fx) {
       if (v.follow >= 0 && actors[v.follow]) {

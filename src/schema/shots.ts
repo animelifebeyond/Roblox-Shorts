@@ -26,6 +26,8 @@ export const actorSpec = z.object({
   talk: z.array(z.tuple([z.number(), z.number()])).optional(),
   /** where the eyes look, as an offset of the pupils (x: + = to the viewer's right, y: + = down; about -0.05..0.05) */
   look: z.tuple([z.number(), z.number()]).optional(),
+  /** ground point [x, z] the character looks at: the head turns towards it (up to 55 degrees) */
+  lookAt: z.tuple([z.number(), z.number()]).optional(),
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
@@ -57,6 +59,8 @@ export const shotSpec = z.object({
   lookOverrides: z.record(z.unknown()).optional(),
   /** ambient occlusion on this shot: radius in studs (2 to 3 works well), intensity 0..1. Slower to render, adds soft contact shadows */
   ao: z.object({ radius: z.number(), intensity: z.number() }).strict().optional(),
+  /** depth of field. subject = index of the actor to keep sharp (default 0), or focus = a fixed distance in studs. aperture 0.00015 subtle .. 0.0006 strong */
+  dof: z.object({ aperture: z.number(), maxblur: z.number(), subject: z.number().optional(), focus: z.number().optional() }).strict().optional(),
   /** "auto" (default) blurs frames where the camera turns or travels fast; "off"; or explicit local frame ranges */
   motionBlur: z.union([z.literal("auto"), z.literal("off"), z.array(z.tuple([z.number(), z.number()]))]).optional(),
   /** local frame shown on the shot's first frame (default 0). Storyboards use it to show one chosen frame per shot */

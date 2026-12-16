@@ -7,6 +7,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
 export interface PostParams {
   /** "none" | "aces" | "agx" | "neutral" | "reinhard" */
   toneMapping: string;
@@ -14,6 +15,8 @@ export interface PostParams {
   bloom: { strength: number; radius: number; threshold: number };
   /** ambient occlusion (contact darkening in creases and under feet). radius in studs; omit or intensity 0 = off */
   ao?: { radius: number; intensity: number };
+  /** depth of field: aperture 0.0001 (subtle) to 0.0006 (strong), maxblur 0.005 to 0.02; focus = fixed distance in studs (normally set per frame by the shot) */
+  dof?: { aperture: number; maxblur: number; focus?: number };
   /** Display-space grade applied after tone mapping + sRGB encoding (like a video grade). */
   grade: {
     saturation: number;
@@ -117,7 +120,7 @@ export function makePipeline(
       scene.traverse((o) => {
         const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
         const mats = m ? (Array.isArray(m) ? m : [m]) : [];
-        const skip = (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine || mats.some((x) => x.transparent || !x.depthWrite);
+        const skip = o.userData?.noAO || (o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine || mats.some((x) => x.transparent || !x.depthWrite);
         if (skip && o.visible) { o.visible = false; hidden.push(o); }
       });
     };
@@ -125,6 +128,13 @@ export function makePipeline(
     ao.updateGtaoMaterial({ radius: post.ao.radius, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
     ao.blendIntensity = post.ao.intensity;
     composer.addPass(ao);
+  }
+  if (post.dof) {
+    // Depth of field: the focus distance follows the camera.userData.focus value that the shot sets every frame (studs from the lens).
+    const bokeh = new BokehPass(scene, camera as THREE.PerspectiveCamera, { focus: post.dof.focus ?? 30, aperture: post.dof.aperture, maxblur: post.dof.maxblur });
+    const render = bokeh.render.bind(bokeh);
+    bokeh.render = (...args: Parameters<typeof render>) => { const f = camera.userData.focus; if (typeof f === "number") (bokeh.uniforms as any)["focus"].value = f; return render(...args); };
+    composer.addPass(bokeh);
   }
   if (post.bloom.strength > 0) {
     composer.addPass(

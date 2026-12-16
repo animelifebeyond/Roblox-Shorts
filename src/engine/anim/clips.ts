@@ -58,6 +58,19 @@ clips.add("runLeaning", {
   },
 });
 
+// ---- more everyday acting (reactions, sitting, jumping, turning). Conventions as above; rootYaw turns the whole body (degrees).
+clips.add("nod", { tracks: { headPitch: [{ f: 0, v: 0 }, { f: 4, v: 14, ease: "sine" }, { f: 8, v: 0, ease: "sine" }, { f: 12, v: 12, ease: "sine" }, { f: 16, v: 0, ease: "sine" }] } });
+clips.add("shakeHead", { tracks: { headYaw: [{ f: 0, v: 0 }, { f: 3, v: -20, ease: "sine" }, { f: 9, v: 20, ease: "sine" }, { f: 15, v: -16, ease: "sine" }, { f: 20, v: 0, ease: "sine" }] } });
+clips.add("shrug", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 5, v: 16, ease: "sine" }, { f: 20, v: 16 }, { f: 26, v: 0, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 5, v: 34, ease: "sine" }, { f: 20, v: 34 }, { f: 26, v: 0, ease: "sine" }]), headRoll: [{ f: 0, v: 0 }, { f: 6, v: 8, ease: "sine" }, { f: 20, v: 8 }, { f: 26, v: 0, ease: "sine" }], rootY: [{ f: 0, v: 0 }, { f: 5, v: 0.12, ease: "sine" }, { f: 20, v: 0.12 }, { f: 26, v: 0, ease: "sine" }] } });
+clips.add("laughLoop", { loop: true, period: 14, tracks: { torsoPitch: [{ f: 0, v: -4 }, { f: 7, v: 8, ease: "sine" }, { f: 14, v: -4, ease: "sine" }], headPitch: [{ f: 0, v: -12 }, { f: 7, v: -3, ease: "sine" }, { f: 14, v: -12, ease: "sine" }], ...both("shoulderPitch", [{ f: 0, v: 25 }, { f: 7, v: 10, ease: "sine" }, { f: 14, v: 25, ease: "sine" }]), rootY: [{ f: 0, v: 0 }, { f: 3.5, v: 0.1, ease: "sine" }, { f: 7, v: 0 }, { f: 10.5, v: 0.1, ease: "sine" }, { f: 14, v: 0 }] } });
+clips.add("startle", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 2, v: -12, ease: "snap" }, { f: 14, v: -5, ease: "settle" }], headPitch: [{ f: 0, v: 0 }, { f: 2, v: -16, ease: "snap" }, { f: 14, v: -6, ease: "settle" }], ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 2, v: 38, ease: "snap" }, { f: 14, v: 22, ease: "settle" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 2, v: 26, ease: "snap" }, { f: 14, v: 16, ease: "settle" }]), rootY: [{ f: 0, v: 0 }, { f: 2, v: 0.3, ease: "snap" }, { f: 6, v: 0, ease: "sine" }] } });
+clips.add("jump", { tracks: { rootY: [{ f: 0, v: 0 }, { f: 3, v: -0.25, ease: "sine" }, { f: 8, v: 2.4, ease: "sine" }, { f: 13, v: 0.1, ease: "sine" }, { f: 16, v: 0, ease: "snap" }], ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 3, v: -20, ease: "sine" }, { f: 8, v: 150, ease: "sine" }, { f: 15, v: 20, ease: "sine" }, { f: 18, v: 0 }]), "L.hipPitch": [{ f: 0, v: 0 }, { f: 8, v: 28, ease: "sine" }, { f: 15, v: 0, ease: "sine" }], "R.hipPitch": [{ f: 0, v: 0 }, { f: 8, v: -12, ease: "sine" }, { f: 15, v: 0, ease: "sine" }] } });
+// sit: hips stay at 2 studs, legs point forward, so a seat 1.5 studs high carries the character (the avatar's legs are rigid, like Roblox R6)
+clips.add("sit", { tracks: { ...both("hipPitch", [{ f: 0, v: 0 }, { f: 6, v: 90, ease: "smooth" }]), ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 6, v: 28, ease: "smooth" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 4, ease: "smooth" }] } });
+clips.add("turnAround", { tracks: { rootYaw: [{ f: 0, v: 0 }, { f: 12, v: 180, ease: "smooth" }] } });
+clips.add("turnLeft", { tracks: { rootYaw: [{ f: 0, v: 0 }, { f: 9, v: 90, ease: "smooth" }] } });
+clips.add("lookAround", { loop: true, period: 72, tracks: { headYaw: [{ f: 0, v: 0 }, { f: 18, v: 42, ease: "sine" }, { f: 36, v: 0, ease: "sine" }, { f: 54, v: -42, ease: "sine" }, { f: 72, v: 0, ease: "sine" }], headPitch: [{ f: 0, v: 0 }, { f: 36, v: 4, ease: "sine" }, { f: 72, v: 0, ease: "sine" }] } });
+
 /** pose of a clip at local frame f (frames since the clip started). Pure and seekable. */
 export const evalClip = (id: string, f: number): Pose => {
   const c = clips.get(id);

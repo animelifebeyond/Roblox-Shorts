@@ -120,3 +120,51 @@ export const prop = {
     im.receiveShadow = true; p.add(im);
   },
 };
+
+/** material options that also use the colour texture as a height map, so brick, siding, tiles and asphalt catch the light */
+export const bump = (t: THREE.Texture, s = 1): Partial<THREE.MeshStandardMaterialParameters> => ({ map: t, bumpMap: t, bumpScale: s });
+
+let leafT: THREE.Texture | null = null;
+const leafTex = () => leafT ??= (() => {
+  const { canvas, ctx } = makeCanvas(128), r = rng(77); ctx.clearRect(0, 0, 128, 128);
+  for (let i = 0; i < 18; i++) {
+    ctx.save(); ctx.translate(18 + r() * 92, 18 + r() * 92); ctx.rotate(r() * 6.28); const len = 14 + r() * 14, w = 5 + r() * 4;
+    const g = ctx.createLinearGradient(0, -w, 0, w); g.addColorStop(0, "#2f6a22"); g.addColorStop(0.5, "#5aa23a"); g.addColorStop(1, "#3a7a2a");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, len, w, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = "rgba(20,50,10,0.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-len, 0); ctx.lineTo(len, 0); ctx.stroke(); ctx.restore();
+  }
+  const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+/** leafy foliage: hundreds of small leaf-cluster cards scattered in a flattened ball, lighter on top and outside, darker inside. castShadow, no AO. */
+export const foliage = (p: THREE.Object3D, cx: number, cy: number, cz: number, radius: number, count: number, seed = 1, tints: string[] = ["#ffffff", "#e8ffcf", "#cfe8b4"], flat = 0.85) => {
+  const r = rng(seed), mt = new THREE.MeshStandardMaterial({ map: leafTex(), alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.85 });
+  const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(2.7, 2.7), mt, count), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), c = new THREE.Color();
+  for (let i = 0; i < count; i++) {
+    let x = 0, y = 0, z = 0, l = 2; while (l > 1) { x = r() * 2 - 1; y = r() * 2 - 1; z = r() * 2 - 1; l = x * x + y * y + z * z; }
+    const d = Math.sqrt(l), k = 0.55 + 0.45 * d, sc = 0.75 + r() * 0.8;
+    e.set(r() * 6.28, r() * 6.28, r() * 6.28); q.setFromEuler(e);
+    m4.compose(new THREE.Vector3(cx + (x / d) * k * d * radius, cy + (y / d) * k * d * radius * flat, cz + (z / d) * k * d * radius), q, new THREE.Vector3(sc, sc, sc)); im.setMatrixAt(i, m4);
+    c.set(tints[i % tints.length]).multiplyScalar(0.55 + 0.55 * (0.5 + 0.5 * y) * (0.55 + 0.45 * d)); im.setColorAt(i, c);
+  }
+  im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.userData.noAO = true; p.add(im); return im;
+};
+
+let daisyT: THREE.Texture | null = null;
+const daisyTex = () => daisyT ??= (() => {
+  const { canvas, ctx } = makeCanvas(64); ctx.clearRect(0, 0, 64, 64);
+  for (let i = 0; i < 11; i++) { ctx.save(); ctx.translate(32, 32); ctx.rotate((i / 11) * 6.283); const g = ctx.createLinearGradient(0, 0, 0, -28); g.addColorStop(0, "#e8e4d4"); g.addColorStop(1, "#ffffff"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, -18, 6, 13, 0, 0, 7); ctx.fill(); ctx.restore(); }
+  ctx.fillStyle = "#f2c52a"; ctx.beginPath(); ctx.arc(32, 32, 8, 0, 7); ctx.fill(); ctx.fillStyle = "#c9961a"; ctx.beginPath(); ctx.arc(34, 34, 3, 0, 7); ctx.fill();
+  const t = new THREE.CanvasTexture(canvas); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+/** daisies on stems (petal-textured head on a thin stem). area = [x0, z0, x1, z1]; skip(x, z) returns true where nothing may grow. */
+export const daisies = (p: THREE.Object3D, area: [number, number, number, number], n: number, skip: (x: number, z: number) => boolean, seed = 4) => {
+  const r = rng(seed), heads = new THREE.InstancedMesh(new THREE.CircleGeometry(0.5, 12), new THREE.MeshStandardMaterial({ map: daisyTex(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9 }), n);
+  const stems = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03, 0.04, 1, 4), mat("#3f7a2c", 1), n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+  for (let i = 0; i < n; i++) {
+    let x = 0, z = 0; do { x = area[0] + r() * (area[2] - area[0]); z = area[1] + r() * (area[3] - area[1]); } while (skip(x, z));
+    const h = 0.5 + r() * 0.7, tilt = (r() - 0.5) * 0.5;
+    e.set(-Math.PI / 2 + tilt * 0.6, 0, r() * 6.28); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, h + 0.02, z), q, new THREE.Vector3(1, 1, 1)); heads.setMatrixAt(i, m4);
+    q.setFromEuler(e.set(0, 0, tilt * 0.3)); m4.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(1, h, 1)); stems.setMatrixAt(i, m4);
+  }
+  heads.userData.noAO = true; stems.userData.noAO = true; p.add(heads, stems);
+};

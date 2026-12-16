@@ -7,6 +7,8 @@ import { rng } from "../core/rng";
 import { cyl } from "./kit";
 import { makeCanvas, scatterStrokes, toTexture } from "../tex/textures";
 import { addSuburbDetail, asphaltTex, DRIVEWAYS, pavementTex } from "./suburbPlus";
+import { bump, daisies, foliage } from "./kit";
+import { roundedBox } from "../avatar/rounded";
 
 export type SuburbParams = {
   seed: number;
@@ -93,14 +95,14 @@ const blob = (parent: THREE.Object3D, x: number, z: number, rx: number, rz: numb
 const house = (parent: THREE.Object3D, x: number, z: number, w: number, siding: string, shutter: string, P: SuburbParams, r: () => number) => {
   const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
   const d = 15, brickH = 3.6, wallH = 6.4, front = d / 2, white = std("#f1eee8", 0.8), dx = -w * 0.06;
-  const brickMat = std("#ffffff", 0.95, { map: toTexture(brickCanvas(P.houses.brick, 3), [Math.round(w / 5), 1]) });
-  const sideMat = std(siding, 0.9, { map: toTexture(sidingCanvas(), [Math.round(w / 3), 3]) });
+  const brickMat = std("#ffffff", 0.95, bump(toTexture(brickCanvas(P.houses.brick, 3), [Math.round(w / 5), 1]), 1.6));
+  const sideMat = std(siding, 0.9, bump(toTexture(sidingCanvas(), [Math.round(w / 3), 3]), 1.4));
   box(w, brickH, d, brickMat, 0, brickH / 2, 0, g);
   box(w, wallH, d, sideMat, 0, brickH + wallH / 2, 0, g);
   box(w + 0.3, 0.25, d + 0.3, std("#e6e1d6", 0.9), 0, brickH, 0, g); // sill line between brick and siding
   // gable roof with shingles and a ridge cap
   const rh = 6.5, sh = new THREE.Shape(); sh.moveTo(-w / 2 - 1.2, 0); sh.lineTo(w / 2 + 1.2, 0); sh.lineTo(0, rh); sh.closePath();
-  const roofMat = std(P.houses.roof, 0.85, { map: toTexture(shingleCanvas(7), [Math.round(w / 3), 2]) });
+  const roofMat = std(P.houses.roof, 0.85, bump(toTexture(shingleCanvas(7), [Math.round(w / 3), 2]), 1.5));
   const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d + 2.4, bevelEnabled: false }), roofMat);
   roof.position.set(0, brickH + wallH, -d / 2 - 1.2); roof.castShadow = roof.receiveShadow = true; g.add(roof);
   box(1.9, 4.6, 1.9, std(P.houses.brick, 0.95, { map: toTexture(brickCanvas(P.houses.brick, 4), [1, 2]) }), w * 0.3, brickH + wallH + 3.2, -2, g);
@@ -140,8 +142,8 @@ const house = (parent: THREE.Object3D, x: number, z: number, w: number, siding: 
   for (let i = 0; i < 18; i++) { m4.makeTranslation(-w * 0.34 + (r() - 0.5) * w * 0.3, 0.45 + r() * 0.25, front + 0.8 + (r() - 0.5) * 0.9); fl.setMatrixAt(i, m4); fl.setColorAt(i, new THREE.Color(cols[Math.floor(r() * cols.length)])); }
   g.add(fl);
   for (const sx of [-1, 1]) {
-    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5 + r() * 0.5, 2), std(sx > 0 ? "#3f7a2c" : "#4d8a34", 1, { map: toTexture(leafCanvas(2), [2, 2]) }));
-    b.position.set(dx + sx * (pw / 2 + 1.8), 1.1, front + 1.4); b.scale.y = 0.8; b.castShadow = true; g.add(b);
+    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.3, 1), std("#2f5f22", 1)); core.position.set(dx + sx * (pw / 2 + 1.8), 1.0, front + 1.4); core.scale.y = 0.8; core.castShadow = true; g.add(core);
+    foliage(g, dx + sx * (pw / 2 + 1.8), 1.2, front + 1.4, 1.7, 55, 40 + sx + Math.floor(x), ["#ffffff", "#e6ffd0", "#d6f0bc"], 0.7);
     blob(parent, x + dx + sx * (pw / 2 + 1.8), z + front + 1.4, 2.6, 2.4, 0.7);
   }
   blob(parent, x, z + front + 1, w / 2 + 2, 4.5, 0.55);
@@ -151,21 +153,15 @@ const tree = (parent: THREE.Object3D, x: number, z: number, s: number, r: () => 
   const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g);
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.95, 7.5, 10), std("#5a4030", 1)); trunk.position.y = 3.75; trunk.castShadow = true; g.add(trunk);
   for (const sx of [-1, 1]) { const br = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.35, 3, 6), std("#5a4030", 1)); br.position.set(sx * 1.1, 7.4, 0); br.rotation.z = -sx * 0.7; br.castShadow = true; g.add(br); }
-  const leaf = std("#ffffff", 1, { map: toTexture(leafCanvas(9), [2, 2]) });
-  const tints = ["#ffffff", "#e6ffd0", "#cfe8b8"];
-  for (let i = 0; i < 7; i++) {
-    const geo = new THREE.IcosahedronGeometry(3.3 + r() * 1.7, 2), pos = geo.getAttribute("position"), v = new THREE.Vector3();
-    for (let k = 0; k < pos.count; k++) { v.fromBufferAttribute(pos, k); const n = 1 + (Math.sin(v.x * 2.1 + i) * Math.cos(v.z * 1.7 + v.y) * 0.12); pos.setXYZ(k, v.x * n, v.y * n * 0.9, v.z * n); }
-    geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, leaf.clone()); (m.material as THREE.MeshStandardMaterial).color.set(tints[i % 3]);
-    m.position.set((r() - 0.5) * 7, 9 + r() * 3.5, (r() - 0.5) * 7); m.castShadow = m.receiveShadow = true; g.add(m);
-  }
+  // a dark inner mass for depth, then six leafy clusters of cards around it
+  for (let i = 0; i < 3; i++) { const core = new THREE.Mesh(new THREE.IcosahedronGeometry(2.8, 1), std("#27501c", 1)); core.position.set((r() - 0.5) * 4, 9.5 + r() * 2.5, (r() - 0.5) * 4); core.castShadow = true; g.add(core); }
+  for (let i = 0; i < 7; i++) foliage(g, (r() - 0.5) * 7, 9.2 + r() * 3.6, (r() - 0.5) * 7, 3.7, 90, 100 + i + Math.floor(x * 3 + z), ["#ffffff", "#e8ffcf", "#cfe8b4"], 0.85);
   blob(parent, x, z, 6.5 * s, 6.5 * s, 0.6);
 };
 
 export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   const r = rng(P.seed), root = new THREE.Group(); scene.add(root);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), std("#ffffff", 1, { map: toTexture(grassCanvas(P, P.seed), [45, 45]) }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), std("#ffffff", 1, bump(toTexture(grassCanvas(P, P.seed), [45, 45]), 0.5)));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
   // fine tall grass: bent two-part blades, darker at the root
   const bg = new THREE.BufferGeometry();
@@ -189,13 +185,10 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 1 }), blades.length);
   blades.forEach((m, i) => { bm.setMatrixAt(i, m); bm.setColorAt(i, cols[i]); });
   bm.receiveShadow = true; root.add(bm);
-  const dm = new THREE.InstancedMesh(new THREE.CircleGeometry(0.3, 7), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.9, side: THREE.DoubleSide }), P.lawn.flowers);
-  for (let i = 0; i < P.lawn.flowers; i++) {
-    let x = 0, z = 0; do { x = ax0 + r() * (ax1 - ax0); z = az0 + r() * (az1 - az0); } while (!free(x, z));
-    m4.compose(new THREE.Vector3(x, 0.1 + r() * 0.5, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2 + (r() - 0.5) * 0.7, 0, r() * 6)), new THREE.Vector3(1, 1, 1));
-    dm.setMatrixAt(i, m4); dm.setColorAt(i, new THREE.Color(r() < 0.8 ? "#fbfbf4" : "#f7d84a"));
-  }
-  root.add(dm);
+  daisies(root, [ax0, az0, ax1, az1], P.lawn.flowers, (x, z) => !free(x, z), P.seed + 4);
+  // clipped hedges along the pavement at both ends of the street (the middle stays open for the action)
+  const hedgeMat = std("#ffffff", 1, bump(toTexture(leafCanvas(5), [8, 1]), 1.2));
+  for (const [hx0, hx1] of [[-34, -24], [24, 34]]) { const m = new THREE.Mesh(roundedBox(hx1 - hx0, 2.4, 1.8, 0.6), hedgeMat); m.position.set((hx0 + hx1) / 2, 1.2, 9.7); m.castShadow = m.receiveShadow = true; root.add(m); }
   if (P.path) for (let z = P.path.z0, i = 0; z > P.path.z1; z -= 2.6, i++) {
     box(3.4 + (i % 2) * 0.3, 0.22, 2.1, std(i % 3 ? "#b9b5ac" : "#a9a69e", 0.95), P.path.x + (r() - 0.5) * 0.4, 0.11, z, root).rotation.y = (r() - 0.5) * 0.08;
   }
@@ -204,9 +197,9 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   for (let i = 0; i < count; i++) house(root, x0 + pitch * (i + 0.5), z, Math.min(14 + r() * 2.5, pitch - 4), colors[i % colors.length], shutters[i % shutters.length], P, r);
   for (const [tx, tz, ts] of P.trees) tree(root, tx, tz, ts, r);
   // pavement, kerb, road, mailboxes, a lamp post
-  box(900, 0.3, 4, std("#ffffff", 0.95, { map: pavementTex() }), 0, 0.15, 13.5, root); box(900, 0.34, 0.35, std("#a8a6a0", 0.95), 0, 0.17, 15.6, root);
+  box(900, 0.3, 4, std("#ffffff", 0.95, bump(pavementTex(), 0.8)), 0, 0.15, 13.5, root); box(900, 0.34, 0.35, std("#a8a6a0", 0.95), 0, 0.17, 15.6, root);
   if (P.road) {
-    box(900, 0.1, 30, std("#ffffff", 0.95, { map: asphaltTex() }), 0, 0.05, 31, root);
+    box(900, 0.1, 30, std("#ffffff", 0.95, bump(asphaltTex(), 1.2)), 0, 0.05, 31, root);
     for (let x = -100; x < 100; x += 8) box(3.4, 0.02, 0.35, std("#e8d36a", 0.9), x, 0.11, 31, root);
     for (const zz of [17.4, 44.6]) box(900, 0.02, 0.25, std("#f2f0e8", 0.9), 0, 0.11, zz, root);
     for (const mx of [-12, 26]) cyl(root, 1.1, 1.1, 0.04, std("#3a3a3e", 0.6), mx, 0.12, 24, 18);
@@ -223,5 +216,17 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
     if (i % 3) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(7 + r() * 6, 1), std("#2f6a22", 1)); b.position.set(x, 6, zz); b.scale.y = 1.2; far.add(b); }
     else { box(14, 10, 12, std(colors[i % colors.length], 1), x, 5, zz, far); const rf = new THREE.Mesh(new THREE.ConeGeometry(11, 5, 4), std(P.houses.roof, 1)); rf.position.set(x, 12.5, zz); rf.rotation.y = Math.PI / 4; far.add(rf); }
   }
-  for (let i = 0; i < 5; i++) { const h = new THREE.Mesh(new THREE.SphereGeometry(90, 18, 8), std("#5f8f4c", 1, { fog: true })); h.position.set(-200 + i * 100, -60, -260); h.scale.y = 0.5; far.add(h); }
+  // wooded hills: big grassy swells with a few hundred tree blobs sitting on their slopes
+  const forest = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), std("#ffffff", 1), 900), hc = new THREE.Color(), fm = new THREE.Matrix4();
+  let fi = 0;
+  for (let i = 0; i < 4; i++) {
+    const cx = -210 + i * 140, cz = -290 - (i % 2) * 40, rx = 150, rz = 70, ry = 70 + (i % 2) * 26;
+    const h = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12), std("#6f9a50", 1)); h.position.set(cx, -22, cz); h.scale.set(rx, ry, rz); far.add(h);
+    for (let j = 0; j < 220 && fi < 900; j++, fi++) {
+      const a = r() * 6.283, rho = Math.sqrt(r()) * 0.92, x = cx + Math.cos(a) * rho * rx, zz = cz + Math.sin(a) * rho * rz, y = -22 + ry * Math.sqrt(Math.max(0, 1 - rho * rho)), s = 4 + r() * 4.5;
+      fm.compose(new THREE.Vector3(x, y - 1, zz), new THREE.Quaternion(), new THREE.Vector3(s, s * (1.1 + r() * 0.5), s)); forest.setMatrixAt(fi, fm);
+      forest.setColorAt(fi, hc.setHSL(0.27 + r() * 0.05, 0.45 + r() * 0.15, 0.2 + r() * 0.13));
+    }
+  }
+  forest.count = fi; forest.castShadow = false; far.add(forest);
 }

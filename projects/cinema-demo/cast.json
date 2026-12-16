@@ -1,0 +1,68 @@
+{
+ "remy": {
+  "skin": "#f0c8a0",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#e8601c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#f4f4f2",
+    "trim": "#2a2a30"
+   },
+   "sleeves": {
+    "color": "#f4f4f2",
+    "cuff": "#d8d6d0"
+   },
+   "legs": {
+    "color": "#3a5a8a",
+    "shoes": "#f4f4f2",
+    "detail": "jeans"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "glasses",
+    "color": "#1f1f24",
+    "shape": "round"
+   },
+   {
+    "kind": "backpack",
+    "color": "#d9542c"
+   }
+  ]
+ },
+ "mom": {
+  "skin": "#f3d2b0",
+  "hair": {
+   "style": "fringeBob",
+   "color": "#c4602a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#6aa890",
+    "trim": "#f4f4f2"
+   },
+   "sleeves": {
+    "color": "#6aa890"
+   },
+   "legs": {
+    "color": "#f3d2b0",
+    "shoes": "#a14a78"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "skirt",
+    "color": "#6aa890",
+    "color2": "#f4f4f2"
+   },
+   {
+    "kind": "watch",
+    "color": "#2a2a2e"
+   }
+  ]
+ }
+}

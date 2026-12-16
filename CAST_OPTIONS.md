@@ -34,3 +34,9 @@ Houses face +Z at z=-26, pitch 20 wide (centres x = -30, -10, 10, 30); path lead
 - Set kit: `src/engine/sets/kit.ts` has textures (planks, stone blocks, cobble, plaster, roof tiles, floor tiles, stripes) and props (window, door, awning, sign, lamppost, bench, crate, barrel, planter, fence, bunting, clutter) for building one detailed set per story.
 - Crowd members now wear complete outfits built by the same avatar code as the main characters (hoodies, graphic tees, jackets, overalls, dresses with skirts, jeans/cargo/track/slacks, laced shoes), all hair styles, glasses, caps, headphones, backpacks, scarves and watches, plus a few children. Between 6 and 20 outfit variants are created per crowd.
 - Suburb set realism: textured asphalt and pavement, driveways with parked cars, bins, a basketball hoop, utility poles with sagging wires, a hydrant, a street sign, chalk drawings, leaves, curtains, porch lights, door wreaths and house numbers. Driveways are at x = -20 and 20 (keep the middle clear for the action). `npx tsx scripts/set_smoke.ts suburb` test-builds a set.
+
+## Cinematic upgrade (see ENGINE_UPGRADE.md)
+- Shot fields: `"dof": {"aperture": 0.00022, "maxblur": 0.011, "subject": 0}` (depth of field, sharp on the chosen actor), `"ao"` (ambient occlusion) is already on in the `CINEMA_DAY`, `CINEMA_GOLDEN`, `CINEMA_NIGHT` looks.
+- Actor field `"lookAt": [x, z]`: the head turns to that ground point. Clips blend into each other; a breathing/sway layer is always on.
+- New clips: nod, shakeHead, shrug, laughLoop, startle, jump, sit, turnAround, turnLeft, lookAround (rootYaw turns the whole body).
+- Camera helper: `scripts/cine.py` (see its header). Demonstration scene: `projects/cinema-demo`.

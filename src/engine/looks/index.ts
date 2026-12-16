@@ -83,3 +83,12 @@ looks.add("DAY_SUBURB", { sky: { top: "#3f86d8", horizon: "#b5d6f4", gradientHei
 looks.add("GOLDEN_SUBURB", { sky: { top: "#5a7fc4", horizon: "#f4b27a", gradientHeight: 0.4, haze: "#ffd9a8", hazeHeight: 0.06, cloudLight: "#ffe1c0", cloudDark: "#c98a78", cloudCover: 0.4, cloudScale: 1.2, cloudSeed: 8 }, fog: { color: "#f2c9a0", density: 0.0016 }, lights: { hemi: { sky: "#ffe0bf", ground: "#7a7a4a", intensity: 0.7 }, key: { color: "#ffb870", intensity: 3.4, from: [-0.9, 0.3, 0.2], shadow: true } }, post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.25, radius: 0.7, threshold: 0.88 }, grade: { saturation: 1.15, contrast: 1.08, lift: [0, 0, 0], gain: [1.03, 1, 0.96], gamma: 1, vignette: 0.18 } } });
 /** NIGHT_SUBURB: moonlit blue night; set the suburb param glow to 1 so windows and the lamp light up. */
 looks.add("NIGHT_SUBURB", { sky: { top: "#0b1230", horizon: "#2a3a66", gradientHeight: 0.4, haze: "#3a4a7a", hazeHeight: 0.05, cloudLight: "#4a5a8a", cloudDark: "#1a2244", cloudCover: 0.3, cloudScale: 1.2, cloudSeed: 2 }, fog: { color: "#1a2444", density: 0.003 }, lights: { hemi: { sky: "#6a7fb8", ground: "#1a2030", intensity: 0.55 }, key: { color: "#9bb4ff", intensity: 1.1, from: [0.5, 0.8, -0.3], shadow: true } }, post: { toneMapping: "none", exposure: 1, bloom: { strength: 0.5, radius: 0.8, threshold: 0.72 }, grade: { saturation: 1.05, contrast: 1.1, lift: [0, 0, 0.02], gain: [0.95, 1, 1.1], gamma: 1, vignette: 0.3 } } });
+
+/** CINEMA_*: the suburb looks tuned for depth. Side-lit sun with a cool sky fill, ambient occlusion in every shot, gentle bloom, a touch of contrast. */
+const cinema = (base: string, ao: number, key: number) => {
+  const l = looks.get(base) as any;
+  return { ...l, lights: { ...l.lights, key: { ...l.lights.key, intensity: l.lights.key.intensity * key } }, post: { ...l.post, ao: { radius: 2.6, intensity: ao }, grade: { ...l.post.grade, contrast: l.post.grade.contrast * 1.04, vignette: Math.max(l.post.grade.vignette, 0.16) } } };
+};
+looks.add("CINEMA_DAY", cinema("DAY_SUBURB", 0.8, 1.05));
+looks.add("CINEMA_GOLDEN", cinema("GOLDEN_SUBURB", 0.85, 1.0));
+looks.add("CINEMA_NIGHT", cinema("NIGHT_SUBURB", 0.9, 1.0));

@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { rng } from "../core/rng";
 import { makeCanvas, scatterStrokes, toTexture } from "../tex/textures";
-import { box, cyl, glowMat, mat, prop } from "./kit";
+import { box, bump, cyl, glowMat, mat, prop } from "./kit";
 
 export const asphaltTex = () => {
   const { canvas, ctx } = makeCanvas(256), r = rng(21);
