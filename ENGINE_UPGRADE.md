@@ -44,3 +44,7 @@
 3. Gnome and prop detail (lantern, boots, stone with moss).
 4. More set types built from the kit: shop street, park, playground, school corridor, bedroom.
 5. Soft light shafts and dust motes for windows and trees.
+
+## 6. Round 2 (from the first preview sheets)
+Seen in the pictures and fixed: camera helper now scales framing to the subject (gnome gets its own eye height), mediums can be taken from a side angle, a new `establish_along` neighbourhood view replaces the empty far shot, depth of field can be focused on a point (`Cine.dof_at`) so it works on props, grass blades are finer and a dense short turf layer covers the action area, roofs are lighter with white fascia boards.
+Still open: faces, interiors, light shafts, a stronger contact shadow under characters.

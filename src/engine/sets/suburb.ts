@@ -12,7 +12,7 @@ import { roundedBox } from "../avatar/rounded";
 
 export type SuburbParams = {
   seed: number;
-  lawn: { colorA: string; colorB: string; blades: number; area: [number, number, number, number]; flowers: number };
+  lawn: { colorA: string; colorB: string; blades: number; area: [number, number, number, number]; flowers: number; carpet?: number };
   houses: { z: number; x0: number; x1: number; count: number; colors: string[]; shutters: string[]; brick: string; roof: string };
   path: { x: number; z0: number; z1: number } | null;
   /** [x, z, radius] circles kept free of tall grass (under characters, pedestals) */
@@ -27,7 +27,7 @@ export type SuburbParams = {
 export const SUBURB_DEFAULTS: SuburbParams = {
   seed: 5,
   lawn: { colorA: "#4f9a2c", colorB: "#7cc043", blades: 15000, area: [-34, -14, 34, 10], flowers: 110 },
-  houses: { z: -26, x0: -40, x1: 40, count: 4, colors: ["#7f9f7a", "#8fa8c4", "#d9d0b0", "#9db58a"], shutters: ["#2f4a3a", "#2c3e5a", "#6a2f2a", "#3a3a44"], brick: "#9b4b3b", roof: "#4b4a52" },
+  houses: { z: -26, x0: -40, x1: 40, count: 4, colors: ["#7f9f7a", "#8fa8c4", "#d9d0b0", "#9db58a"], shutters: ["#2f4a3a", "#2c3e5a", "#6a2f2a", "#3a3a44"], brick: "#9b4b3b", roof: "#6e625c" },
   path: { x: 9, z0: 12, z1: -14 },
   clear: [],
   trees: [[-20, -23, 1], [0, -24, 1.15], [20, -23, 1], [-46, -12, 1.25], [46, -14, 1.15], [-34, -3, 1.05], [36, -5, 1.1]],
@@ -105,6 +105,10 @@ const house = (parent: THREE.Object3D, x: number, z: number, w: number, siding: 
   const roofMat = std(P.houses.roof, 0.85, bump(toTexture(shingleCanvas(7), [Math.round(w / 3), 2]), 1.5));
   const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d + 2.4, bevelEnabled: false }), roofMat);
   roof.position.set(0, brickH + wallH, -d / 2 - 1.2); roof.castShadow = roof.receiveShadow = true; g.add(roof);
+  // white fascia boards along the roof edges and the eave line
+  const ang = Math.atan2(rh, w / 2 + 1.2), rl = Math.hypot(w / 2 + 1.2, rh);
+  for (const sx of [-1, 1]) { const fb = box(rl, 0.45, 0.32, white, sx * ((w / 2 + 1.2) / 2), brickH + wallH + rh / 2, front + 1.3, g); fb.rotation.z = -sx * ang; }
+  box(w + 2.6, 0.45, 0.34, white, 0, brickH + wallH + 0.1, front + 1.3, g);
   box(1.9, 4.6, 1.9, std(P.houses.brick, 0.95, { map: toTexture(brickCanvas(P.houses.brick, 4), [1, 2]) }), w * 0.3, brickH + wallH + 3.2, -2, g);
   box(2.3, 0.3, 2.3, std("#9a948a", 0.9), w * 0.3, brickH + wallH + 5.6, -2, g); // chimney cap
   // porch: floor, steps, columns, railing, flat roof
@@ -165,7 +169,7 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; root.add(ground);
   // fine tall grass: bent two-part blades, darker at the root
   const bg = new THREE.BufferGeometry();
-  bg.setAttribute("position", new THREE.BufferAttribute(new Float32Array([-0.05, 0, 0, 0.05, 0, 0, -0.04, 0.55, 0.03, 0.04, 0.55, 0.03, 0.04, 1, 0.12]), 3));
+  bg.setAttribute("position", new THREE.BufferAttribute(new Float32Array([-0.03, 0, 0, 0.03, 0, 0, -0.024, 0.55, 0.03, 0.024, 0.55, 0.03, 0.04, 1, 0.14]), 3));
   bg.setAttribute("color", new THREE.BufferAttribute(new Float32Array([0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.8, 0.8, 0.8, 0.8, 0.8, 0.8, 1.1, 1.1, 1.1]), 3));
   bg.setIndex([0, 1, 3, 0, 3, 2, 2, 3, 4]); bg.computeVertexNormals();
   const [ax0, az0, ax1, az1] = P.lawn.area, blades: THREE.Matrix4[] = [], cols: THREE.Color[] = [];
@@ -185,6 +189,15 @@ export function buildSuburb(scene: THREE.Scene, P: SuburbParams) {
   const bm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 1 }), blades.length);
   blades.forEach((m, i) => { bm.setMatrixAt(i, m); bm.setColorAt(i, cols[i]); });
   bm.receiveShadow = true; root.add(bm);
+  // a dense carpet of short fine blades where the action happens, so close shots never show bare, flat ground
+  const carpet: THREE.Matrix4[] = [], ccols: THREE.Color[] = [], cN = P.lawn.carpet ?? 16000;
+  for (let i = 0, tries = 0; i < cN && tries < cN * 3; tries++) {
+    const x = -13 + r() * 26, z = -10 + r() * 20; if (!free(x, z)) continue;
+    e.set(0, r() * Math.PI * 2, 0); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(0.8 + r() * 0.5, 0.16 + r() * 0.32, 1));
+    carpet.push(m4.clone()); ccols.push(new THREE.Color().setHSL(0.23 + r() * 0.05, 0.6, 0.26 + r() * 0.17)); i++;
+  }
+  const cm = new THREE.InstancedMesh(bg, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 1 }), carpet.length);
+  carpet.forEach((m, i) => { cm.setMatrixAt(i, m); cm.setColorAt(i, ccols[i]); }); cm.receiveShadow = true; root.add(cm);
   daisies(root, [ax0, az0, ax1, az1], P.lawn.flowers, (x, z) => !free(x, z), P.seed + 4);
   // clipped hedges along the pavement at both ends of the street (the middle stays open for the action)
   const hedgeMat = std("#ffffff", 1, bump(toTexture(leafCanvas(5), [8, 1]), 1.2));

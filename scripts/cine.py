@@ -44,7 +44,10 @@ def impact(f0=0, amount=1.0, frames=14):
 
 class Cine:
     def __init__(self, actors=None):
+        """actors: name -> (x, z, yaw) or (x, z, yaw, eye_height). Give small things (a gnome: 3.3) their own eye height so framing scales with them."""
         self.a = {k: (v[0], v[1], v[2] if len(v) > 2 else 0.0) for k, v in (actors or {}).items()}
+        self.eye = {k: (v[3] if len(v) > 3 else EYES) for k, v in (actors or {}).items()}
+    def _k(self, n): return self.eye[n] / EYES                  # size of the subject relative to a normal character
 
     # -- placement helpers
     def _front(self, name, yaw_off=0.0):
@@ -69,6 +72,11 @@ class Cine:
         if move == "drift": return cam(pos, tgt, (pos[0] + 6 * math.cos(r), pos[1], pos[2] - 6 * math.sin(r)), tgt, fov, ease="smooth", shake=handheld(0.4))
         return cam(pos, tgt, _mix(pos, tgt, 0.1), tgt, fov, shake=handheld(0.4))
 
+    def establish_along(self, start=(-46.0, 14.5), end=(30.0, -8.0), h=4.6, fov=50, look_y=6.0, push=0.12):
+        """the classic neighbourhood view: camera low at one end of the street looking along it, houses and trees receding to the hills"""
+        pos = (start[0], h, start[1]); tgt = (end[0], look_y, end[1])
+        return cam(pos, tgt, _mix(pos, tgt, push), tgt, fov, ease="smooth", shake=handheld(0.4))
+
     def wide(self, names, h=5.2, fov=48, pad=4.0, yaw=0.0, push=0.05):
         """everyone in `names` fits the frame (use for groups and crowd scenes)"""
         xs = [self.a[n][0] for n in names]; zs = [self.a[n][1] for n in names]
@@ -79,28 +87,31 @@ class Cine:
 
     def medium(self, name, yaw_off=0.0, side=0.8, fov=38, push=0.07):
         """waist up, about 6 studs of width, subject a little off-centre"""
-        return self._around(name, fit(6.0, fov), 4.4, 3.9, yaw_off, side, fov, push)
+        k, e = self._k(name), self.eye[name]
+        return self._around(name, fit(6.0 * k, fov), e - 0.3, e - 0.8, yaw_off, side, fov, push)
 
     def closeup(self, name, yaw_off=0.0, side=0.4, fov=34, push=0.08):
         """head and shoulders: emotional reactions"""
-        return self._around(name, fit(3.6, fov), EYES - 0.1, EYES - 0.35, yaw_off, side, fov, push)
+        k, e = self._k(name), self.eye[name]
+        return self._around(name, fit(3.6 * k, fov), e - 0.1, e - 0.35, yaw_off, side, fov, push)
 
     def extreme_close(self, name, feature="eyes", yaw_off=0.0, fov=30, push=0.1):
         """eyes, mouth or hands fill the frame"""
-        w, y = {"eyes": (1.9, 4.85), "mouth": (1.6, 4.35), "hands": (2.4, HANDS)}[feature]
+        k, e = self._k(name), self.eye[name]
+        w, y = {"eyes": (1.9 * k, e + 0.15), "mouth": (1.6 * k, e - 0.35), "hands": (2.4 * k, e - 2.2 * k)}[feature]
         return self._around(name, fit(w, fov), y + 0.1, y, yaw_off, 0.0, fov, push, shake=handheld(0.3))
 
     def low(self, name, yaw_off=0.0, fov=40, push=0.06):
         """hero angle from near the ground looking up (small things seem big)"""
-        x, z, fx, fz = self._front(name, yaw_off); d = fit(5.0, fov)
-        pos = (x + fx * d, 1.0, z + fz * d); tgt = (x, 3.4, z)
+        x, z, fx, fz = self._front(name, yaw_off); k = self._k(name); d = fit(5.0 * k, fov)
+        pos = (x + fx * d, 1.0 * k, z + fz * d); tgt = (x, self.eye[name] * 0.72, z)
         return cam(pos, tgt, _mix(pos, tgt, push), tgt, fov, shake=handheld(0.5))
 
     def over_shoulder(self, a, b, fov=36, push=0.06):
         """behind `a`, looking at `b`'s face; a's shoulder is in the corner of the frame"""
         ax, az, _ = self.a[a]; bx, bz, _ = self.a[b]
         dx, dz = bx - ax, bz - az; L = math.hypot(dx, dz) or 1; ux, uz = dx / L, dz / L
-        pos = (ax - ux * 4.2 - uz * 1.5, 5.0, az - uz * 4.2 + ux * 1.5); tgt = (bx, EYES - 0.2, bz)
+        pos = (ax - ux * 4.2 - uz * 1.5, 5.0, az - uz * 4.2 + ux * 1.5); tgt = (bx, self.eye[b] - 0.2, bz)
         return cam(pos, tgt, _mix(pos, tgt, push), tgt, fov, shake=handheld(0.6))
 
     def two_shot(self, a, b, fov=40, push=0.05):
@@ -137,6 +148,12 @@ class Cine:
     def whip(self, pos_a, tgt_a, pos_b, tgt_b, fov=42):
         """fast swish pan between two views (use as the first shot after a cut for energy)"""
         c = cam(pos_a, tgt_a, pos_b, tgt_b, fov, ease="snap"); c["shake"] = [{"f0": 0, "f1": 8, "ampDeg": [0.5, 0.2], "mode": "random", "decay": 0.8}]; return c
+
+    @staticmethod
+    def dof_at(camera, point, strength=1.0):
+        """depth of field focused on a fixed point (x, y, z), for shots whose subject is a prop or has no actor entry"""
+        p = camera["keys"][0]["pos"]; d = math.dist(p, point)
+        return {"aperture": round(0.00022 * strength, 6), "maxblur": round(0.011 * strength, 4), "focus": round(d, 2)}
 
     # -- depth of field: keep `subject_index` (position in the shot's actors list) sharp
     @staticmethod
