@@ -18,6 +18,11 @@ on:
 permissions:
   contents: write
 
+# one preview at a time, so two runs never fight over saving their pictures
+concurrency:
+  group: preview-stills
+  cancel-in-progress: false
+
 jobs:
   preview:
     runs-on: ubuntu-latest
@@ -76,5 +81,10 @@ jobs:
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add -f previews
           git commit -m "Preview stills for $P" || echo "nothing new"
-          git push
+          # other runs (or an upload) may have saved to the repo while we rendered: sync and retry
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase origin main && git push && break
+            echo "push attempt $i failed, retrying"; sleep $((i * 4))
+          done
+          git status -sb | head -2
           echo "Pictures saved in previews/$P/ (open sheet.jpg first)" >> "$GITHUB_STEP_SUMMARY"
