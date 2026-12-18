@@ -449,11 +449,17 @@ vfx.add("gnome", (p) => {
   const coat = p.coat ?? "#2a5fb0", hat = p.hat ?? "#c4262e", beard = p.beard ?? "#f6f4ef";
   if (p.pedestal) { part(new THREE.CylinderGeometry(2.6, 2.9, 0.7, 28), "#9a9a94", 0, 0.35, 0, 0.95); part(new THREE.CylinderGeometry(2.3, 2.3, 0.05, 28), "#a9a9a2", 0, 0.72, 0, 0.95); }
   const y0 = p.pedestal ? 0.72 : 0;
+  if (p.pedestal) for (let i = 0; i < 7; i++) { const a = i * 0.9 + 0.4, m = part(new THREE.SphereGeometry(0.34 + (i % 3) * 0.1, 8, 6), i % 2 ? "#4a7a34" : "#5e8a3c", Math.cos(a) * 2.3, 0.62, Math.sin(a) * 2.3, 1); m.scale.y = 0.35; }   // moss on the stone
   for (const sx of [-1, 1]) { part(new THREE.BoxGeometry(0.8, 0.55, 1.15), "#4a2f20", sx * 0.5, y0 + 0.28, 0.15); part(new THREE.CylinderGeometry(0.3, 0.32, 0.8, 10), "#3d3a52", sx * 0.5, y0 + 0.9, 0); }
   part(new THREE.CylinderGeometry(0.72, 0.95, 1.45, 18), coat, 0, y0 + 1.75, 0);
   part(new THREE.CylinderGeometry(0.98, 0.98, 0.2, 18), "#1c1a18", 0, y0 + 1.3, 0);
   part(new THREE.BoxGeometry(0.3, 0.24, 0.07), "#d9b44a", 0, y0 + 1.3, 0.98, 0.3);
   for (const sx of [-1, 1]) { const a = part(new THREE.CylinderGeometry(0.2, 0.23, 1.0, 10), coat, sx * 1.0, y0 + 1.95, 0.15); a.rotation.z = sx * 0.4; part(new THREE.SphereGeometry(0.26, 10, 8), "#f2dcc4", sx * 1.25, y0 + 1.45, 0.2); }
+  if (p.lantern !== false) { // a little lantern in the right hand: handle, glowing glass, brass top and base
+    const lx = -1.3, ly = y0 + 0.75, lz = 0.35;
+    part(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 4), "#3a3a3e", lx, ly + 0.72, lz); part(new THREE.BoxGeometry(0.34, 0.5, 0.34), "#ffcf6a", lx, ly, lz, 0.3, 1.4);
+    part(new THREE.BoxGeometry(0.42, 0.08, 0.42), "#6a5a2a", lx, ly + 0.3, lz, 0.4); part(new THREE.BoxGeometry(0.42, 0.08, 0.42), "#6a5a2a", lx, ly - 0.3, lz, 0.4);
+  }
   part(new THREE.SphereGeometry(0.64, 18, 14), "#e8b894", 0, y0 + 2.85, 0.05);
   part(new THREE.SphereGeometry(0.21, 10, 8), "#e0907a", 0, y0 + 2.78, 0.66);
   for (const sx of [-1, 1]) { part(new THREE.SphereGeometry(0.075, 8, 6), "#1a1418", sx * 0.24, y0 + 2.95, 0.58, 0.4); const b = part(new THREE.BoxGeometry(0.34, 0.12, 0.14), beard, sx * 0.24, y0 + 3.12, 0.55, 1, 0.1); b.rotation.z = sx * -0.25; }
@@ -465,4 +471,40 @@ vfx.add("gnome", (p) => {
   g.position.set(...((p.pos ?? [0, 0, 0]) as [number, number, number]));
   g.rotation.y = THREE.MathUtils.degToRad(p.rotY ?? 0);
   return { object: g, update: () => {} };
+});
+
+// ---------------------------------------------------------------- lightshafts
+// Soft beams of sunlight with drifting dust. pos = where the beams start (a window, a gap in the trees), dir = which way they travel,
+// length / width / count shape them, spread = how far apart the beams sit across the opening, color / intensity set the glow (above 1 blooms),
+// dust = number of floating motes. Crossed double planes give each beam volume from any camera angle.
+vfx.add("lightshafts", (p) => {
+  const g = new THREE.Group(), pos = (p.pos ?? [0, 8, 0]) as [number, number, number], dir = new THREE.Vector3(...((p.dir ?? [0.4, -1, 0.2]) as [number, number, number])).normalize();
+  const len = p.length ?? 30, wid = p.width ?? 2.6, n = p.count ?? 5, spread = p.spread ?? 7, inten = p.intensity ?? 0.55;
+  const c = document.createElement("canvas"); c.width = 64; c.height = 256; const x = c.getContext("2d")!;
+  for (let j = 0; j < 256; j++) for (let i = 0; i < 64; i++) { const u = (i / 63 - 0.5) * 2, a = Math.exp(-u * u * 3.2) * Math.pow(1 - j / 255, 1.25) * Math.min(1, j / 14); x.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; x.fillRect(i, j, 1, 1); }
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const mats: THREE.MeshBasicMaterial[] = [];
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir), side = new THREE.Vector3(1, 0, 0).cross(dir).normalize();
+  for (let k = 0; k < n; k++) {
+    const m = new THREE.MeshBasicMaterial({ map: tx, color: new THREE.Color(p.color ?? "#fff1c8"), transparent: true, opacity: inten * (0.55 + 0.45 * hash01(k, 3)), blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+    mats.push(m);
+    const geo = new THREE.PlaneGeometry(wid * (0.7 + 0.8 * hash01(k, 5)), len * (0.75 + 0.25 * hash01(k, 7))); geo.translate(0, -geo.parameters.height / 2, 0);
+    const off = (k - (n - 1) / 2) * (spread / Math.max(1, n - 1));
+    for (const rot of [0, Math.PI / 2]) { const b = new THREE.Mesh(geo, m); b.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot)); b.position.set(pos[0] + side.x * off, pos[1] + side.y * off, pos[2] + side.z * off); b.renderOrder = 4; b.userData.noAO = true; g.add(b); }
+  }
+  // dust motes drifting inside the light
+  const N = p.dust ?? 160, base: THREE.Vector3[] = [], geo2 = new THREE.BufferGeometry(), arr = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const t = hash01(i, 11) * len * 0.9, o = (hash01(i, 13) - 0.5) * spread, w = (hash01(i, 17) - 0.5) * wid * 2; base.push(new THREE.Vector3(pos[0] + dir.x * t + side.x * o + w * 0.3, pos[1] + dir.y * t + side.y * o + w * 0.2, pos[2] + dir.z * t + side.z * o + w)); }
+  const dc = document.createElement("canvas"); dc.width = dc.height = 32; const dx = dc.getContext("2d")!; const gr = dx.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(255,255,255,0)"); dx.fillStyle = gr; dx.fillRect(0, 0, 32, 32);
+  geo2.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+  const pts = new THREE.Points(geo2, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dc), size: 0.16, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false, color: new THREE.Color(p.color ?? "#fff1c8"), fog: false }));
+  pts.frustumCulled = false; pts.userData.noAO = true; g.add(pts);
+  const update = (f: number) => {
+    const t = f / 30;
+    mats.forEach((m, k) => { m.opacity = inten * (0.55 + 0.45 * hash01(k, 3)) * (1 + (p.flicker ?? 0.1) * Math.sin(t * 0.9 + k * 1.7)); });
+    for (let i = 0; i < N; i++) { const b = base[i]; arr[i * 3] = b.x + 0.35 * Math.sin(t * 0.4 + i); arr[i * 3 + 1] = b.y + 0.25 * Math.sin(t * 0.3 + i * 1.7) - ((t * 0.12 + hash01(i, 19)) % 1) * 0.0; arr[i * 3 + 2] = b.z + 0.35 * Math.cos(t * 0.35 + i * 0.8); }
+    geo2.attributes.position.needsUpdate = true;
+  };
+  update(0);
+  return { object: g, update };
 });

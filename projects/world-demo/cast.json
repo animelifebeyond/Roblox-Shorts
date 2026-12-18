@@ -1,0 +1,118 @@
+{
+ "remy": {
+  "skin": "#f0c8a0",
+  "hair": {
+   "style": "spikyTop",
+   "color": "#e8601c"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "hoodie",
+    "color": "#f4f4f2",
+    "trim": "#2a2a30"
+   },
+   "sleeves": {
+    "color": "#f4f4f2"
+   },
+   "legs": {
+    "color": "#3a5a8a",
+    "shoes": "#f4f4f2",
+    "detail": "jeans"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "glasses",
+    "color": "#1f1f24",
+    "shape": "round"
+   },
+   {
+    "kind": "backpack",
+    "color": "#d9542c"
+   }
+  ],
+  "face": {
+   "freckles": true,
+   "brows": "#7a3a14",
+   "blush": 0.5
+  }
+ },
+ "mom": {
+  "skin": "#f3d2b0",
+  "hair": {
+   "style": "fringeBob",
+   "color": "#c4602a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "dress",
+    "color": "#6aa890",
+    "trim": "#f4f4f2"
+   },
+   "sleeves": {
+    "color": "#6aa890"
+   },
+   "legs": {
+    "color": "#f3d2b0",
+    "shoes": "#a14a78"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "skirt",
+    "color": "#6aa890",
+    "color2": "#f4f4f2"
+   },
+   {
+    "kind": "watch",
+    "color": "#2a2a2e"
+   }
+  ],
+  "face": {
+   "lashes": true,
+   "blush": 0.8,
+   "eyeColor": "#3a7a5a",
+   "brows": "#7a3a14"
+  }
+ },
+ "gus": {
+  "skin": "#e6bf9c",
+  "hair": {
+   "style": "sidePart",
+   "color": "#d6d6da"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "jacket",
+    "color": "#7a5a42",
+    "shirt": "#e8e2d0",
+    "trim": "#c9a24a"
+   },
+   "sleeves": {
+    "color": "#7a5a42"
+   },
+   "legs": {
+    "color": "#3a3330",
+    "shoes": "#1a1a1a",
+    "detail": "slacks"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "glasses",
+    "color": "#6b5a3c",
+    "shape": "square"
+   },
+   {
+    "kind": "bowtie",
+    "color": "#a82828"
+   }
+  ],
+  "face": {
+   "wrinkles": 0.8,
+   "brows": "#9a9a9e",
+   "stubble": "#9a9a9e",
+   "mole": true
+  }
+ }
+}

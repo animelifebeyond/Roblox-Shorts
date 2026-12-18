@@ -1,0 +1,1151 @@
+{
+ "audio": "audio/world-demo.wav",
+ "names": [],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "1_living_wide",
+   "cue": 0,
+   "set": "room",
+   "look": "INTERIOR_NEUTRAL",
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       8,
+       6,
+       17
+      ],
+      "target": [
+       -3,
+       3.6,
+       -4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       6.5,
+       5.8,
+       15
+      ],
+      "target": [
+       -3,
+       3.6,
+       -4
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.05,
+       0.04
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "remy",
+     "pos": [
+      -2.6,
+      -9.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSofa",
+       "at": 0
+      }
+     ],
+     "lookAt": [
+      8,
+      2
+     ]
+    },
+    {
+     "character": "mom",
+     "pos": [
+      1.6,
+      -9.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSofa",
+       "at": 0
+      }
+     ],
+     "lookAt": [
+      -2.6,
+      -9
+     ]
+    },
+    {
+     "character": "gus",
+     "pos": [
+      -10,
+      1.5
+     ],
+     "yaw": 52,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSofa",
+       "at": 0
+      }
+     ],
+     "lookAt": [
+      0,
+      -9
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -2,
+     2,
+     -6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "lightshafts",
+     "pos": [
+      -16.8,
+      10.0,
+      -3.1
+     ],
+     "dir": [
+      0.8,
+      -0.5,
+      0.25
+     ],
+     "length": 26,
+     "width": 3.4,
+     "count": 5,
+     "spread": 5.5,
+     "intensity": 0.5,
+     "dust": 200
+    }
+   ],
+   "setParams": {
+    "style": "living"
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#fff0d8",
+      "intensity": 2.6,
+      "from": [
+       -0.75,
+       0.6,
+       0.3
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000154,
+    "maxblur": 0.0077,
+    "subject": 0
+   }
+  },
+  {
+   "id": "2_sofa_two",
+   "cue": 4,
+   "set": "room",
+   "look": "INTERIOR_NEUTRAL",
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.5,
+       4.6,
+       9.072
+      ],
+      "target": [
+       -0.5,
+       3.9,
+       -9.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.5,
+       4.565,
+       8.169
+      ],
+      "target": [
+       -0.5,
+       3.9,
+       -9.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "remy",
+     "pos": [
+      -2.6,
+      -9.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSofa",
+       "at": 0
+      },
+      {
+       "clip": "nod",
+       "word": 4
+      }
+     ],
+     "lookAt": [
+      1.6,
+      -9
+     ]
+    },
+    {
+     "character": "mom",
+     "pos": [
+      1.6,
+      -9.0
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSofa",
+       "at": 0
+      }
+     ],
+     "lookAt": [
+      -2.6,
+      -9
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -0.5,
+     2,
+     -9
+    ],
+    "extent": 26
+   },
+   "vfx": [
+    {
+     "type": "lightshafts",
+     "pos": [
+      -16.8,
+      10.0,
+      -3.1
+     ],
+     "dir": [
+      0.8,
+      -0.5,
+      0.25
+     ],
+     "length": 26,
+     "width": 3.4,
+     "count": 5,
+     "spread": 5.5,
+     "intensity": 0.5,
+     "dust": 200
+    }
+   ],
+   "setParams": {
+    "style": "living"
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#fff0d8",
+      "intensity": 2.6,
+      "from": [
+       -0.75,
+       0.6,
+       0.3
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000176,
+    "maxblur": 0.0088,
+    "subject": 0
+   }
+  },
+  {
+   "id": "3_grandpa_close",
+   "cue": 7,
+   "set": "room",
+   "look": "INTERIOR_NEUTRAL",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.431,
+       4.6,
+       2.447
+      ],
+      "target": [
+       -9.993,
+       4.35,
+       1.36
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.402,
+       4.58,
+       2.36
+      ],
+      "target": [
+       -9.993,
+       4.35,
+       1.36
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "gus",
+     "pos": [
+      -10,
+      1.5
+     ],
+     "yaw": 52,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "sitSofa",
+       "at": 0
+      }
+     ],
+     "lookAt": [
+      0,
+      8
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -10,
+     2,
+     1.5
+    ],
+    "extent": 20
+   },
+   "vfx": [
+    {
+     "type": "lightshafts",
+     "pos": [
+      -16.8,
+      10.0,
+      -3.1
+     ],
+     "dir": [
+      0.8,
+      -0.5,
+      0.25
+     ],
+     "length": 26,
+     "width": 3.4,
+     "count": 5,
+     "spread": 5.5,
+     "intensity": 0.5,
+     "dust": 200
+    }
+   ],
+   "setParams": {
+    "style": "living"
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#fff0d8",
+      "intensity": 2.6,
+      "from": [
+       -0.75,
+       0.6,
+       0.3
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  },
+  {
+   "id": "4_bedroom",
+   "cue": 10,
+   "set": "room",
+   "look": "INTERIOR_NEUTRAL",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       9,
+       6.5,
+       16
+      ],
+      "target": [
+       -3,
+       3.4,
+       -5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       7,
+       6.2,
+       14
+      ],
+      "target": [
+       -3,
+       3.4,
+       -5
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "mom",
+     "pos": [
+      4.5,
+      -2.5
+     ],
+     "yaw": -115.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookAround",
+       "word": 10
+      }
+     ],
+     "lookAt": [
+      -3,
+      -6
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -4
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "lightshafts",
+     "pos": [
+      -16.8,
+      10.0,
+      -3.1
+     ],
+     "dir": [
+      0.8,
+      -0.5,
+      0.25
+     ],
+     "length": 26,
+     "width": 3.4,
+     "count": 5,
+     "spread": 5.5,
+     "intensity": 0.5,
+     "dust": 200
+    }
+   ],
+   "setParams": {
+    "style": "bedroom",
+    "accent": "#6a8aa8"
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#e6ddd2",
+      "ground": "#8a7a6a",
+      "intensity": 1.5
+     },
+     "key": {
+      "color": "#fff0d8",
+      "intensity": 2.6,
+      "from": [
+       -0.75,
+       0.6,
+       0.3
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000132,
+    "maxblur": 0.0066,
+    "subject": 0
+   }
+  },
+  {
+   "id": "5_shop_establish",
+   "cue": 13,
+   "set": "shopStreet",
+   "look": "CINEMA_DAY",
+   "camera": {
+    "fov": 58,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.0,
+       7,
+       58.558
+      ],
+      "target": [
+       0,
+       4.0,
+       -12
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.0,
+       6.7,
+       51.502
+      ],
+      "target": [
+       0,
+       4.0,
+       -12
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.032,
+       0.024
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -8
+    ],
+    "extent": 80
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 16,
+     "area": [
+      -36,
+      -2,
+      36,
+      8
+     ],
+     "walk": 0.5,
+     "walkDir": 90,
+     "bothWays": true,
+     "seed": 4,
+     "focus": [
+      0,
+      -12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6_shop_remy",
+   "cue": 14,
+   "set": "shopStreet",
+   "look": "CINEMA_DAY",
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.2,
+       4.4,
+       13.653
+      ],
+      "target": [
+       3.28,
+       3.9,
+       -1.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.276,
+       4.365,
+       12.627
+      ],
+      "target": [
+       3.28,
+       3.9,
+       -1.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "remy",
+     "pos": [
+      3,
+      -1
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "pointUp",
+       "word": 14
+      }
+     ],
+     "lookAt": [
+      3,
+      -12
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     3,
+     2,
+     -1
+    ],
+    "extent": 26
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  },
+  {
+   "id": "7_park_run",
+   "cue": 16,
+   "set": "park",
+   "look": "CINEMA_DAY",
+   "camera": {
+    "fov": 42,
+    "keys": [
+     {
+      "u": 0.0,
+      "pos": [
+       1.587,
+       4.2,
+       19.393
+      ],
+      "target": [
+       -7.265,
+       3.9,
+       12.693
+      ],
+      "ease": "smooth"
+     },
+     {
+      "u": 1.0,
+      "pos": [
+       10.587,
+       4.2,
+       3.393
+      ],
+      "target": [
+       1.735,
+       3.9,
+       -3.307
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.055999999999999994,
+       0.041999999999999996
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "remy",
+     "pos": [
+      -8,
+      14
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "runLeaning",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -8,
+        14
+       ]
+      },
+      {
+       "f": 70,
+       "pos": [
+        1,
+        -2
+       ]
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -4,
+     2,
+     6
+    ],
+    "extent": 60
+   },
+   "dof": {
+    "aperture": 0.000176,
+    "maxblur": 0.0088,
+    "subject": 0
+   },
+   "crowds": [
+    {
+     "palette": "town",
+     "count": 18,
+     "area": [
+      8,
+      -16,
+      34,
+      8
+     ],
+     "focus": [
+      18,
+      -6
+     ],
+     "pairs": 0.4,
+     "seed": 9
+    }
+   ]
+  },
+  {
+   "id": "8_golden",
+   "cue": 19,
+   "set": "suburb",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 46,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       10,
+       5,
+       22
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       8,
+       4.8,
+       19
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "remy",
+     "pos": [
+      0,
+      3
+     ],
+     "yaw": 200,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "lookAt": [
+      -12,
+      -10
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     3
+    ],
+    "extent": 50
+   },
+   "vfx": [
+    {
+     "type": "lightshafts",
+     "pos": [
+      -30,
+      24,
+      -12
+     ],
+     "dir": [
+      0.75,
+      -0.6,
+      0.3
+     ],
+     "length": 46,
+     "width": 4.5,
+     "count": 6,
+     "spread": 18,
+     "intensity": 0.5,
+     "color": "#ffd9a0",
+     "dust": 260
+    }
+   ],
+   "setParams": {
+    "clear": [
+     [
+      0,
+      3,
+      2.4
+     ]
+    ],
+    "trees": [
+     [
+      -20,
+      -23,
+      1
+     ],
+     [
+      0,
+      -26,
+      1.1
+     ],
+     [
+      20,
+      -23,
+      1
+     ],
+     [
+      -46,
+      -12,
+      1.25
+     ],
+     [
+      46,
+      -14,
+      1.15
+     ]
+    ]
+   },
+   "dof": {
+    "aperture": 0.000176,
+    "maxblur": 0.0088,
+    "subject": 0
+   }
+  },
+  {
+   "id": "9_face",
+   "cue": 20,
+   "set": "suburb",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.5,
+       4.6,
+       13.467
+      ],
+      "target": [
+       0.175,
+       4.35,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.446,
+       4.58,
+       12.629
+      ],
+      "target": [
+       0.175,
+       4.35,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "remy",
+     "pos": [
+      0,
+      3
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "lookAt": [
+      2,
+      20
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     3
+    ],
+    "extent": 14
+   },
+   "vfx": [
+    {
+     "type": "lightshafts",
+     "pos": [
+      -30,
+      24,
+      -12
+     ],
+     "dir": [
+      0.75,
+      -0.6,
+      0.3
+     ],
+     "length": 46,
+     "width": 4.5,
+     "count": 6,
+     "spread": 18,
+     "intensity": 0.5,
+     "color": "#ffd9a0",
+     "dust": 260
+    }
+   ],
+   "setParams": {
+    "clear": [
+     [
+      0,
+      3,
+      2.4
+     ]
+    ],
+    "trees": [
+     [
+      -20,
+      -23,
+      1
+     ],
+     [
+      0,
+      -26,
+      1.1
+     ],
+     [
+      20,
+      -23,
+      1
+     ],
+     [
+      -46,
+      -12,
+      1.25
+     ],
+     [
+      46,
+      -14,
+      1.15
+     ]
+    ]
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  }
+ ]
+}

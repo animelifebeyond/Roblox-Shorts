@@ -24,3 +24,10 @@ export const roundedBox = (w: number, h: number, d: number, r = 0.07): THREE.Box
   g.computeBoundingBox(); g.computeBoundingSphere();
   return g;
 };
+
+/** a rounded 1-tall box whose side faces show the TOP half (upper = true) or BOTTOM half of a texture made for a 2-tall limb */
+export const limbHalf = (w: number, d: number, upper: boolean, r = 0.07): THREE.BoxGeometry => {
+  const g = roundedBox(w, 1, d, r), uv = g.attributes.uv, nor = g.attributes.normal;
+  for (let i = 0; i < uv.count; i++) { if (Math.abs(nor.getY(i)) > 0.9) continue; const v = uv.getY(i); uv.setY(i, upper ? 0.5 + v * 0.5 : v * 0.5); }
+  return g;
+};

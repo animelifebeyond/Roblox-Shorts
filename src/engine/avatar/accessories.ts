@@ -4,7 +4,7 @@ import * as THREE from "three";
 import type { CharacterDef } from "../../schema/cast";
 
 type Acc = NonNullable<CharacterDef["accessories"]>[number];
-export type AvatarParts = { head: THREE.Group; lean: THREE.Group; shoulder: Record<"L" | "R", THREE.Group> };
+export type AvatarParts = { head: THREE.Group; lean: THREE.Group; shoulder: Record<"L" | "R", THREE.Group>; elbow: Record<"L" | "R", THREE.Group> };
 
 const M = (color: string, rough = 0.7, o: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, flatShading: true, ...o });
 const put = (parent: THREE.Object3D, geo: THREE.BufferGeometry, mat: THREE.Material, p: [number, number, number], rot: [number, number, number] = [0, 0, 0], s: [number, number, number] = [1, 1, 1]) => {
@@ -64,7 +64,7 @@ export function addAccessories(list: Acc[] | undefined, a: AvatarParts) {
       }
       case "bowtie": { const m = M(x.color, 0.8); for (const sx of [-1, 1]) put(a.lean, new THREE.ConeGeometry(0.2, 0.34, 4), m, [sx * 0.22, 3.72, 0.52], [0, 0, -sx * HP]); put(a.lean, box(0.1, 0.12, 0.1), m, [0, 3.72, 0.54]); break; }
       case "tie": { const m = M(x.color, 0.8); put(a.lean, box(0.18, 0.12, 0.06), m, [0, 3.84, 0.52]); put(a.lean, new THREE.ConeGeometry(0.2, 0.95, 4), m, [0, 3.28, 0.52], [Math.PI, Math.PI / 4, 0], [1, 1, 0.25]); break; }
-      case "watch": put(a.shoulder.L, box(1.06, 0.2, 1.06), M(x.color, 0.4), [0.5, -1.55, 0]); put(a.shoulder.L, box(0.5, 0.06, 0.04), M("#e8e8e8", 0.3), [0.5, -1.55, 0.54]); break;
+      case "watch": put(a.elbow.L, box(1.06, 0.2, 1.06), M(x.color, 0.4), [0, -0.55, 0]); put(a.elbow.L, box(0.5, 0.06, 0.04), M("#e8e8e8", 0.3), [0, -0.55, 0.54]); break;
       case "crown": {
         const m = M(x.color, 0.3, { metalness: 0.5 });
         put(a.head, new THREE.CylinderGeometry(0.5, 0.52, 0.28, 12, 1, true), m, [0, 1.2, 0]);

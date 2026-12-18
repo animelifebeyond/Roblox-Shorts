@@ -10,6 +10,8 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildRoom, ROOM_DEFAULTS, type RoomParams } from "./home";
+import { buildPark, buildShopStreet, PARK_DEFAULTS, SHOP_DEFAULTS, type ParkParams, type ShopParams } from "./town";
 import { buildSuburb, SUBURB_DEFAULTS, type SuburbParams } from "./suburb";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
@@ -55,3 +57,6 @@ sets.add("suburb", (scene, p) => {
   const q = p as Partial<SuburbParams>;
   buildSuburb(scene, { ...SUBURB_DEFAULTS, ...q, lawn: { ...SUBURB_DEFAULTS.lawn, ...q.lawn }, houses: { ...SUBURB_DEFAULTS.houses, ...q.houses }, path: q.path === null ? null : { ...SUBURB_DEFAULTS.path!, ...q.path }, clear: q.clear ?? SUBURB_DEFAULTS.clear, trees: q.trees ?? SUBURB_DEFAULTS.trees });
 });
+sets.add("room", (scene, p) => buildRoom(scene, { ...ROOM_DEFAULTS, ...(p as Partial<RoomParams>) }));
+sets.add("shopStreet", (scene, p) => buildShopStreet(scene, { ...SHOP_DEFAULTS, ...(p as Partial<ShopParams>) }));
+sets.add("park", (scene, p) => buildPark(scene, { ...PARK_DEFAULTS, ...(p as Partial<ParkParams>) }));

@@ -48,3 +48,17 @@
 ## 6. Round 2 (from the first preview sheets)
 Seen in the pictures and fixed: camera helper now scales framing to the subject (gnome gets its own eye height), mediums can be taken from a side angle, a new `establish_along` neighbourhood view replaces the empty far shot, depth of field can be focused on a point (`Cine.dof_at`) so it works on props, grass blades are finer and a dense short turf layer covers the action area, roofs are lighter with white fascia boards.
 Still open: faces, interiors, light shafts, a stronger contact shadow under characters.
+
+## 7. Round 3: the weakness list
+| Weakness | Fix |
+|---|---|
+| Rigid limbs | arms and legs are now two segments with elbows and knees; every pose gets automatic bending (forearms trail the swing, back-swung and seated legs fold); `L.elbow`, `R.elbow`, `L.knee`, `R.knee` can be keyed in clips; sitting folds the knees; crowds bend too |
+| Plain faces | per-character face details in the cast file: `face: {brows, freckles, lashes, wrinkles 0..1, stubble, mole, eyeColor, blush}`; crowd members get random ones |
+| No light shafts | `{"type": "lightshafts", ...}` effect: crossed soft beams with drifting dust motes (see the header in `vfx/index.ts`) |
+| Soft shadow under characters | every character now has a wide soft shadow plus a tight dark core under the feet |
+| Interiors not realistic | new `room` set (living room or bedroom: window with sky view, curtains, sofa, TV, bookshelf, bed, wardrobe, desk, rug, lamps, plants, pictures, skirting and crown moulding) and a furniture library (`sets/furniture.ts`) |
+| Few set types | new `shopStreet` (cobbled high street of five shops with awnings, signs, displays, planters, lamps, bunting) and `park` (pond, winding path, swings, slide, seesaw, sandbox, benches, trees) |
+| Gnome and props plain | gnome carries a glowing lantern and stands on a mossy stone |
+| Sitting on furniture | clips `sitSofa` and `sitChair` lift the hips to the seat |
+Test scene for all of it: `projects/world-demo`.
+Still open: nothing here has been seen rendered by me; wrinkles/brows are drawn flat; cloth does not simulate; no reflections.

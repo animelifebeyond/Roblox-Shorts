@@ -60,6 +60,8 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       hand.add(g);
     }
     const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    const core = contactShadow(1.7, Math.min(0.9, (a.contactShadow ?? 0.7) + 0.15));   // tight dark core under the feet, grounds the character
+    core.position.set(a.pos[0], 0.025, a.pos[1]); scene.add(core);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then
@@ -76,7 +78,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       }
       return [x, z, dist, a.yaw !== undefined ? THREE.MathUtils.degToRad(a.yaw) : head];
     };
-    return { av, a, at, blob, path };
+    return { av, a, at, blob, core, path };
   });
   const seed = index * 7919 + 13;
   const fx = (spec.vfx ?? []).map((v, k) => {
@@ -95,9 +97,9 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     return built;
   });
   const update = (local: number) => {
-    actors.forEach(({ av, a, at, blob, path }, ai) => {
+    actors.forEach(({ av, a, at, blob, core, path }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z); core.position.set(x, 0.025, z);
       const pose: Pose = {};
       let first = true;
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
@@ -117,6 +119,12 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
         pose["L.shoulderPitch"] = (pose["L.shoulderPitch"] ?? 0) + 1.6 * S(T * 0.22 * t + ph);
         pose["R.shoulderPitch"] = (pose["R.shoulderPitch"] ?? 0) + 1.6 * S(T * 0.22 * t + ph + 1.2);
         pose.rootY = (pose.rootY ?? 0) + 0.02 * S(T * 0.25 * t + ph);
+      }
+      // elbows and knees follow the big joints unless a clip sets them: forearms trail the swing, a back-swung or sitting leg folds
+      for (const sd of ["L", "R"] as const) {
+        const sp = pose[`${sd}.shoulderPitch`] ?? 0, hp = pose[`${sd}.hipPitch`] ?? 0;
+        if (pose[`${sd}.elbow`] === undefined) pose[`${sd}.elbow`] = Math.min(75, 7 + 0.4 * Math.max(0, sp) + 0.15 * Math.max(0, -sp));
+        if (pose[`${sd}.knee`] === undefined) pose[`${sd}.knee`] = hp > 50 ? Math.min(95, hp) : Math.min(80, Math.max(0, -hp) * 0.95 + ((pose.rootY ?? 0) > 0.4 ? 30 : 0));
       }
       if (a.lookAt) { // head turns towards the chosen ground point
         const rel = Math.atan2(a.lookAt[0] - x, a.lookAt[1] - z) - heading, wrapped = Math.atan2(Math.sin(rel), Math.cos(rel));

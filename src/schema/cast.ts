@@ -41,6 +41,8 @@ export const characterDef = z.object({
     legs: z.object({ detail: z.enum(["plain", "jeans", "cargo", "track", "slacks"]).optional(), color: hex, length: z.number().min(0).max(1).optional(), shoes: hex.optional() }).strict(),
   }).strict(),
   accessories: z.array(acc).max(6).optional(),
+  /** what makes the face this person's: brows (colour), freckles, lashes, wrinkles 0..1, stubble (colour), mole, eyeColor, blush 0..1 */
+  face: z.object({ brows: hex.optional(), freckles: z.boolean().optional(), lashes: z.boolean().optional(), wrinkles: z.number().min(0).max(1).optional(), stubble: hex.optional(), mole: z.boolean().optional(), eyeColor: hex.optional(), blush: z.number().min(0).max(1).optional() }).strict().optional(),
 }).strict();
 
 export const castFile = z.record(z.string().regex(/^[a-z][a-zA-Z0-9_]*$/), characterDef);

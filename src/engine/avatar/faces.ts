@@ -7,6 +7,9 @@ export type Mouth = "smallD" | "bigD" | "frown" | "dash" | "smirk" | "grit" | "t
 export type FaceSpec = { eyes: Eyes; brows?: Brows; mouth: Mouth; look?: [number, number]; cheeks?: boolean };
 /** per-frame changes laid over an expression: a talking mouth, a blink, where the eyes look */
 export type FaceOpts = { mouth?: Mouth; blink?: boolean; look?: [number, number] };
+/** what makes a face THIS person's: brow colour, freckles, lashes, wrinkles (0..1), stubble colour, a mole, eye colour, blush strength */
+export type FaceExtras = { brows?: string; freckles?: boolean; lashes?: boolean; wrinkles?: number; stubble?: string; mole?: boolean; eyeColor?: string; blush?: number };
+export const extrasKey = (x?: FaceExtras) => (x ? JSON.stringify(x) : "");
 const LOCKED_MOUTHS: Mouth[] = ["scream", "grit", "teethGrid", "zigzag"]; // too specific to be replaced by a talking mouth
 const BLINKABLE: Eyes[] = ["open", "halfLid", "hollow", "dots"];
 export const faceKey = (name: string, o?: FaceOpts) => name + (o?.mouth ?? "") + (o?.blink ? "b" : "") + (o?.look ? o.look.join(",") : "");
@@ -35,7 +38,7 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
 const INK = "#0b0b0b";
 
 /** draw a face on a square canvas of side S (transparent background) */
-export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}) => {
+export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec, opts: FaceOpts = {}, extras: FaceExtras = {}) => {
   const spec: FaceSpec = { ...base };
   if (opts.mouth && !LOCKED_MOUTHS.includes(spec.mouth)) spec.mouth = opts.mouth;
   if (opts.blink && BLINKABLE.includes(spec.eyes)) spec.eyes = "lines";
@@ -44,6 +47,17 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
   // soft depth under the drawing: blush on the cheeks and a small nose shadow (round 3: faces read flat without them)
   for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.12)); bl.addColorStop(0, "rgba(232,96,96,0.30)"); bl.addColorStop(1, "rgba(232,96,96,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.13), P(0.55), P(0.26), P(0.26)); }
   g.strokeStyle = "rgba(90,45,30,0.45)"; g.lineWidth = 0.02 * S; g.lineCap = "round"; g.beginPath(); g.moveTo(P(0.47), P(0.645)); g.quadraticCurveTo(P(0.5), P(0.67), P(0.53), P(0.645)); g.stroke();
+  // character details laid on the skin before the drawn features: freckles, wrinkles, stubble, a mole
+  { const rr = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+    if (extras.freckles) { g.fillStyle = "rgba(150,82,52,0.5)"; for (let i = 0; i < 22; i++) { const side = i % 2 ? 1 : -1, x = 0.5 + side * (0.1 + rr() * 0.22), y = 0.55 + rr() * 0.13; g.beginPath(); g.arc(P(x), P(y), P(0.011 + rr() * 0.007), 0, 7); g.fill(); } }
+    if (extras.wrinkles) { const w = extras.wrinkles; g.strokeStyle = `rgba(70,35,25,${(0.3 * w).toFixed(2)})`; g.lineWidth = 0.012 * S; g.lineCap = "round";
+      for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(P(0.24), P(0.2 + k * 0.034)); g.quadraticCurveTo(P(0.5), P(0.17 + k * 0.034), P(0.76), P(0.2 + k * 0.034)); g.stroke(); }
+      for (const sx of [0.14, 0.86]) for (let k = 0; k < 2; k++) { g.beginPath(); g.moveTo(P(sx), P(0.44 + k * 0.035)); g.lineTo(P(sx + (sx < 0.5 ? -0.05 : 0.05)), P(0.42 + k * 0.07)); g.stroke(); }
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(P(0.5 + sx * 0.1), P(0.66)); g.quadraticCurveTo(P(0.5 + sx * 0.2), P(0.74), P(0.5 + sx * 0.19), P(0.86)); g.stroke(); } }
+    if (extras.stubble) { g.fillStyle = extras.stubble; g.globalAlpha = 0.42; for (let i = 0; i < 150; i++) { const x = 0.2 + rr() * 0.6, y = 0.74 + rr() * 0.22; if (Math.hypot(x - 0.5, y - 0.85) < 0.09) continue; g.beginPath(); g.arc(P(x), P(y), P(0.006), 0, 7); g.fill(); } g.globalAlpha = 1; }
+    if (extras.mole) { g.fillStyle = "rgba(60,30,20,0.85)"; g.beginPath(); g.arc(P(0.7), P(0.72), P(0.014), 0, 7); g.fill(); }
+    if (extras.blush) { for (const cx of [0.2, 0.8]) { const bl = g.createRadialGradient(P(cx), P(0.68), 0, P(cx), P(0.68), P(0.14)); bl.addColorStop(0, `rgba(232,70,90,${(0.35 * extras.blush).toFixed(2)})`); bl.addColorStop(1, "rgba(232,70,90,0)"); g.fillStyle = bl; g.fillRect(P(cx - 0.15), P(0.53), P(0.3), P(0.3)); } }
+  }
   const lw = 0.03 * S; // bolder than the 0.022 first measured: thin lines vanished in medium and wide shots
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw; g.strokeStyle = INK; g.fillStyle = INK;
   const ex = [0.33, 0.67], ey = 0.44, er = 0.128;
@@ -55,7 +69,9 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
     switch (spec.eyes) {
       case "open":
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx), P(ey), P(er), 0, Math.PI * 2); g.fill(); g.stroke();
+        if (extras.eyeColor) { g.fillStyle = extras.eyeColor; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.074), 0, Math.PI * 2); g.fill(); }
         g.fillStyle = INK; g.beginPath(); g.arc(P(cx + lx), P(ey + ly), P(0.046), 0, Math.PI * 2); g.fill();
+        if (extras.lashes) { g.lineWidth = lw * 0.7; for (let k = 0; k < 3; k++) line([[cx + side * (0.09 + k * 0.012), ey - 0.08 - k * 0.012], [cx + side * (0.13 + k * 0.02), ey - 0.11 - k * 0.03]]); g.lineWidth = lw; }
         g.fillStyle = "#fff"; g.beginPath(); g.arc(P(cx + lx - 0.016), P(ey + ly - 0.018), P(0.015), 0, Math.PI * 2); g.fill(); g.fillStyle = INK; // highlight
         break;
       case "hollow":
@@ -87,6 +103,10 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         break;
     }
     g.lineWidth = lw * 1.35;
+    if (extras.brows) g.strokeStyle = extras.brows;
+    if (spec.brows === "none" && extras.brows) { // a quiet resting brow so the face is never bare
+      g.lineWidth = lw * 1.2; g.beginPath(); g.moveTo(P(cx - 0.09), P(ey - er - 0.035)); g.quadraticCurveTo(P(cx), P(ey - er - 0.07), P(cx + 0.09), P(ey - er - 0.035 + side * 0.012)); g.stroke();
+    }
     switch (spec.brows) {
       case "angry": line([[cx + side * 0.12, ey - er - 0.07], [cx - side * 0.09, ey - er + 0.035]]); break;
       case "worried": line([[cx + side * 0.11, ey - er - 0.005], [cx - side * 0.07, ey - er - 0.07]]); break;
@@ -94,7 +114,7 @@ export const drawFace = (g: CanvasRenderingContext2D, S: number, base: FaceSpec,
         if (i === 1) { g.beginPath(); g.moveTo(P(cx - 0.09), P(ey - er - 0.05)); g.quadraticCurveTo(P(cx), P(ey - er - 0.13), P(cx + 0.09), P(ey - er - 0.06)); g.stroke(); }
         break;
     }
-    g.lineWidth = lw;
+    g.lineWidth = lw; g.strokeStyle = INK;
   });
 
   const mx = 0.5, my = 0.85;

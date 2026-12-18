@@ -40,3 +40,10 @@ Houses face +Z at z=-26, pitch 20 wide (centres x = -30, -10, 10, 30); path lead
 - Actor field `"lookAt": [x, z]`: the head turns to that ground point. Clips blend into each other; a breathing/sway layer is always on.
 - New clips: nod, shakeHead, shrug, laughLoop, startle, jump, sit, turnAround, turnLeft, lookAround (rootYaw turns the whole body).
 - Camera helper: `scripts/cine.py` (see its header). Demonstration scene: `projects/cinema-demo`.
+
+## Round 3 options
+- Cast `face`: `{"brows": "#7a3a14", "freckles": true, "lashes": true, "wrinkles": 0.8, "stubble": "#9a9a9e", "mole": true, "eyeColor": "#3a7a5a", "blush": 0.6}` (all optional).
+- Pose tracks `L.elbow`, `R.elbow`, `L.knee`, `R.knee` (degrees; elbow bends the forearm forward, knee bends the shin back). If a clip leaves them out they follow the arm and leg automatically.
+- Clips: `sitSofa`, `sitChair` (plus `sit`).
+- Sets: `room` (setParams: style living|bedroom, width, depth, height, wall, floor, trim, sofa, accent, glow), `shopStreet` (names, colors, glow), `park`. Rooms: back wall z = -depth/2, window wall x = -width/2, open to +Z; use look INTERIOR_NEUTRAL and put a `lightshafts` effect at the window (pos [-width/2 + 0.3, 10, -3], dir [0.8, -0.5, 0.25]).
+- Effect `lightshafts`: pos, dir, length, width, count, spread, intensity, color, dust, flicker.

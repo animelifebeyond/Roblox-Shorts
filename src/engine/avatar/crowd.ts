@@ -158,22 +158,24 @@ export const buildCrowd = (spec: CrowdSpec) => {
     if (r() < 0.2) acc.push({ kind: "backpack", color: pick(pal.shirts) });
     if (r() < 0.1) acc.push({ kind: "scarf", color: pick(pal.shirts), color2: "#f4f4f2" });
     if (r() < 0.14) acc.push({ kind: "watch", color: "#2a2a2e" });
-    return { skin, hair: { style, color: pick(HAIRS) }, outfit: { torso, sleeves: { color: torso.kind === "overalls" ? torso.shirt : torso.color },
+    const face: any = { brows: r() < 0.7 ? pick(["#2a1a12", "#4a2c1a", "#1a1a1a", "#7a4a22", "#8a8a8e"]) : undefined, freckles: r() < 0.16, lashes: r() < 0.2, wrinkles: r() < 0.25 ? 0.3 + r() * 0.6 : undefined, mole: r() < 0.06, blush: r() < 0.4 ? 0.7 : undefined, stubble: r() < 0.12 ? "#3a2a22" : undefined };
+    return { skin, face, hair: { style, color: pick(HAIRS) }, outfit: { torso, sleeves: { color: torso.kind === "overalls" ? torso.shirt : torso.color },
       legs: { color: torso.kind === "dress" ? skin : pick(pal.legs), shoes: pick(SHOES), detail: pick(["plain", "jeans", "cargo", "track", "slacks"] as const) } }, accessories: acc.slice(0, 6) } as CharacterDef;
   };
   const REST = { body: new THREE.Matrix4(), legL: new THREE.Matrix4().makeTranslation(0.5, 2, 0), legR: new THREE.Matrix4().makeTranslation(-0.5, 2, 0),
-    armL: new THREE.Matrix4().makeTranslation(1, 4, 0), armR: new THREE.Matrix4().makeTranslation(-1, 4, 0), head: new THREE.Matrix4().makeTranslation(0, 3.96, 0) };
+    armL: new THREE.Matrix4().makeTranslation(1, 4, 0), armR: new THREE.Matrix4().makeTranslation(-1, 4, 0), head: new THREE.Matrix4().makeTranslation(0, 3.96, 0),
+    elbowL: new THREE.Matrix4(), elbowR: new THREE.Matrix4(), kneeL: new THREE.Matrix4(), kneeR: new THREE.Matrix4() };
   type Joint = keyof typeof REST;
   const memberCount = new Array(V).fill(0);
   who.forEach((w) => { w.v = Math.floor(r() * V); w.slot = memberCount[w.v]++; w.ks = r() < 0.14 ? 0.78 + r() * 0.06 : 0.95 + r() * 0.1; });
-  type Variant = { parts: { joint: Joint; im: THREE.InstancedMesh }[]; headMat: THREE.MeshStandardMaterial; skin: string; face: string; k: number };
+  type Variant = { parts: { joint: Joint; im: THREE.InstancedMesh }[]; headMat: THREE.MeshStandardMaterial; skin: string; face: string; k: number; extras: any };
   const variants: (Variant | null)[] = [];
   for (let v = 0; v < V; v++) {
     if (!memberCount[v]) { variants.push(null); continue; }
     const def = mkDef(), face = pick(faces), av = new Avatar(def, face), rig = av.rig;
     av.root.updateMatrixWorld(true);
-    const J: Record<Joint, THREE.Object3D> = { body: rig.lean, legL: rig.hip.L, legR: rig.hip.R, armL: rig.shoulder.L, armR: rig.shoulder.R, head: rig.head };
-    const jointOf = (o: THREE.Object3D): Joint => { for (let p = o.parent; p; p = p.parent) for (const k of ["head", "legL", "legR", "armL", "armR"] as Joint[]) if (J[k] === p) return k; return "body"; };
+    const J: Record<Joint, THREE.Object3D> = { body: rig.lean, legL: rig.hip.L, legR: rig.hip.R, armL: rig.shoulder.L, armR: rig.shoulder.R, head: rig.head, elbowL: rig.elbow.L, elbowR: rig.elbow.R, kneeL: rig.knee.L, kneeR: rig.knee.R };
+    const jointOf = (o: THREE.Object3D): Joint => { for (let p = o.parent; p; p = p.parent) for (const k of ["head", "legL", "legR", "armL", "armR", "elbowL", "elbowR", "kneeL", "kneeR"] as Joint[]) if (J[k] === p) return k; return "body"; };
     const merge = new Map<string, { joint: Joint; mat: THREE.Material; geos: THREE.BufferGeometry[] }>();
     const parts: { joint: Joint; im: THREE.InstancedMesh }[] = [];
     const make = (joint: Joint, geo: THREE.BufferGeometry, mat: THREE.Material | THREE.Material[]) => {
@@ -186,7 +188,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       else { const key = joint + o.material.uuid; if (!merge.has(key)) merge.set(key, { joint, mat: o.material, geos: [] }); merge.get(key)!.geos.push(geo.index ? geo.toNonIndexed() : geo); }
     });
     for (const m of merge.values()) { const mg = mergeGeometries(m.geos.map((x) => { const y = x.clone(); for (const k of Object.keys(y.attributes)) if (!["position", "normal", "uv"].includes(k)) y.deleteAttribute(k); return y; })); if (mg) make(m.joint, mg, m.mat); }
-    variants.push({ parts, headMat: rig.headMat, skin: def.skin, face, k: v });
+    variants.push({ parts, headMat: rig.headMat, skin: def.skin, face, k: v, extras: def.face });
   }
   // spears: pole + square flag, standing beside the carrier
   const carriers = who.filter((w) => w.spear && w.kind !== "walk");
@@ -204,7 +206,8 @@ export const buildCrowd = (spec: CrowdSpec) => {
 
   const base = new THREE.Matrix4(), tmp = new THREE.Matrix4(), rx = new THREE.Matrix4(), ry = new THREE.Matrix4();
   const qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), vp = new THREE.Vector3(), vs = new THREE.Vector3(), AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0);
-  const JM: Record<Joint, THREE.Matrix4> = { body: new THREE.Matrix4(), legL: new THREE.Matrix4(), legR: new THREE.Matrix4(), armL: new THREE.Matrix4(), armR: new THREE.Matrix4(), head: new THREE.Matrix4() };
+  const JM: Record<Joint, THREE.Matrix4> = { body: new THREE.Matrix4(), legL: new THREE.Matrix4(), legR: new THREE.Matrix4(), armL: new THREE.Matrix4(), armR: new THREE.Matrix4(), head: new THREE.Matrix4(), elbowL: new THREE.Matrix4(), elbowR: new THREE.Matrix4(), kneeL: new THREE.Matrix4(), kneeR: new THREE.Matrix4() };
+  const toElbow = [new THREE.Matrix4().makeTranslation(0.5, -1, 0), new THREE.Matrix4().makeTranslation(-0.5, -1, 0)], toKnee = new THREE.Matrix4().makeTranslation(0, -1, 0);
   const joint = (k: Joint, a = 0, b = 0) => { // base * rest * rotateY(b) * rotateX(a)
     tmp.multiplyMatrices(base, REST[k]); if (b) tmp.multiply(ry.makeRotationY(b)); if (a) tmp.multiply(rx.makeRotationX(a)); JM[k].copy(tmp);
   };
@@ -248,6 +251,10 @@ export const buildCrowd = (spec: CrowdSpec) => {
       qa.setFromAxisAngle(AY, yaw); if (lean) { qb.setFromAxisAngle(AX, lean); qa.multiply(qb); }
       const s = sc * w.ks; base.compose(vp.set(x, bob * s, z), qa, vs.set(s, s, s));
       joint("body"); joint("legL", -swing); joint("legR", swing); joint("armL", -up); joint("armR", -upR); joint("head", hx, hy);
+      // elbows bend more the further the arm swings forward; the knee of a leg that swings back bends with it
+      const eL = Math.min(1.3, 0.14 + 0.38 * Math.max(0, up)), eR = Math.min(1.3, 0.14 + 0.38 * Math.max(0, upR)), kL = Math.min(1.2, 0.9 * Math.max(0, -swing)), kR = Math.min(1.2, 0.9 * Math.max(0, swing));
+      JM.elbowL.multiplyMatrices(JM.armL, toElbow[0]).multiply(rx.makeRotationX(-eL)); JM.elbowR.multiplyMatrices(JM.armR, toElbow[1]).multiply(rx.makeRotationX(-eR));
+      JM.kneeL.multiplyMatrices(JM.legL, toKnee).multiply(rx.makeRotationX(kL)); JM.kneeR.multiplyMatrices(JM.legR, toKnee).multiply(rx.makeRotationX(kR));
       for (const part of variants[w.v]!.parts) part.im.setMatrixAt(w.slot, JM[part.joint]);
       pos[w.i][0] = x; pos[w.i][1] = z;
     }
@@ -257,7 +264,7 @@ export const buildCrowd = (spec: CrowdSpec) => {
       for (const part of va.parts) part.im.instanceMatrix.needsUpdate = true;
       // each outfit group blinks on its own schedule: 3 frames shut about every 2.5 to 4 seconds
       const period = 75 + Math.floor(hash01(va.k * 13 + 5, seed) * 45), off = Math.floor(hash01(va.k * 7 + 1, seed) * period);
-      const map = headTexture(va.skin, va.face, ((k + off) % period) < 3 ? { blink: true } : undefined);
+      const map = headTexture(va.skin, va.face, ((k + off) % period) < 3 ? { blink: true } : undefined, va.extras);
       if (va.headMat.map !== map) { va.headMat.map = map; va.headMat.needsUpdate = true; }
     }
   };
