@@ -47,3 +47,9 @@ Houses face +Z at z=-26, pitch 20 wide (centres x = -30, -10, 10, 30); path lead
 - Clips: `sitSofa`, `sitChair` (plus `sit`).
 - Sets: `room` (setParams: style living|bedroom, width, depth, height, wall, floor, trim, sofa, accent, glow), `shopStreet` (names, colors, glow), `park`. Rooms: back wall z = -depth/2, window wall x = -width/2, open to +Z; use look INTERIOR_NEUTRAL and put a `lightshafts` effect at the window (pos [-width/2 + 0.3, 10, -3], dir [0.8, -0.5, 0.25]).
 - Effect `lightshafts`: pos, dir, length, width, count, spread, intensity, color, dust, flicker.
+
+## Snow Village set and orb effect
+- Set `snowVillage` (snowy Japanese mountain village): setParams `lanterns` 0..1, `shoji` 0..1 (window glow), `lastGlow` 0..1 (the last yuzu glows and lights its tree), `hero` false (the last fruit is gone), `snow`. Main yuzu tree at (0,0,-6), last fruit at (0.9, 5.4, -2.7), village rule sign at (-3.8, 3.3, -1.5), houses at z = -16, paper lanterns on a line at z = 2.2.
+- Effect `orb`: a glowing ball with halo and light (`pos`, `radius`, `color`, `intensity`, `light`, `halo`).
+- Snow: `{"type":"embers","count":800,"centre":[0,9,2],"box":[64,22,30],"rise":-2.3,"wind":[0.5,0],"size":0.13,"hot":"#ffffff","cool":"#cfe4ff","gain":1.5}`.
+- Story: `projects/yuzu-last-fruit` (30 seconds, 120 words).

@@ -10,6 +10,7 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildSnowVillage, SNOW_VILLAGE_DEFAULTS, type SnowVillageParams } from "./snowVillage";
 import { buildRoom, ROOM_DEFAULTS, type RoomParams } from "./home";
 import { buildPark, buildShopStreet, PARK_DEFAULTS, SHOP_DEFAULTS, type ParkParams, type ShopParams } from "./town";
 import { buildSuburb, SUBURB_DEFAULTS, type SuburbParams } from "./suburb";
@@ -60,3 +61,4 @@ sets.add("suburb", (scene, p) => {
 sets.add("room", (scene, p) => buildRoom(scene, { ...ROOM_DEFAULTS, ...(p as Partial<RoomParams>) }));
 sets.add("shopStreet", (scene, p) => buildShopStreet(scene, { ...SHOP_DEFAULTS, ...(p as Partial<ShopParams>) }));
 sets.add("park", (scene, p) => buildPark(scene, { ...PARK_DEFAULTS, ...(p as Partial<ParkParams>) }));
+sets.add("snowVillage", (scene, p) => buildSnowVillage(scene, { ...SNOW_VILLAGE_DEFAULTS, ...(p as Partial<SnowVillageParams>) }));

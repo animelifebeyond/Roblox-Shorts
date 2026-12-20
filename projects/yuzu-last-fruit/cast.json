@@ -1,0 +1,116 @@
+{
+ "yuki": {
+  "skin": "#f3d2b0",
+  "hair": {
+   "style": "fringeBob",
+   "color": "#1a1418"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#c43d3d",
+    "trim": "#f2e6c8"
+   },
+   "sleeves": {
+    "color": "#c43d3d"
+   },
+   "legs": {
+    "color": "#2a2a40",
+    "shoes": "#f2e6c8"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "scarf",
+    "color": "#f2e6c8",
+    "color2": "#c43d3d"
+   },
+   {
+    "kind": "headphones",
+    "color": "#f2f0ea"
+   }
+  ],
+  "face": {
+   "brows": "#1a1418",
+   "blush": 0.9,
+   "lashes": true
+  }
+ },
+ "grandma": {
+  "skin": "#e8c8a4",
+  "hair": {
+   "style": "bun",
+   "color": "#d6d6da"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "coat",
+    "color": "#2a3a6a",
+    "trim": "#c9a24a"
+   },
+   "sleeves": {
+    "color": "#2a3a6a"
+   },
+   "legs": {
+    "color": "#3a3a44",
+    "shoes": "#1a1a1a"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "glasses",
+    "color": "#6b5a3c",
+    "shape": "round"
+   },
+   {
+    "kind": "scarf",
+    "color": "#8a5a3a",
+    "color2": "#e6dcc8"
+   }
+  ],
+  "face": {
+   "wrinkles": 0.9,
+   "brows": "#9a9a9e",
+   "mole": true
+  }
+ },
+ "taro": {
+  "skin": "#e0a878",
+  "hair": {
+   "style": "buzz",
+   "color": "#1a1a1a"
+  },
+  "outfit": {
+   "torso": {
+    "kind": "jacket",
+    "color": "#4a6a4a",
+    "shirt": "#e8e2d0",
+    "trim": "#c9a24a"
+   },
+   "sleeves": {
+    "color": "#4a6a4a"
+   },
+   "legs": {
+    "color": "#3a3a44",
+    "shoes": "#3a2a1a",
+    "detail": "cargo"
+   }
+  },
+  "accessories": [
+   {
+    "kind": "cap",
+    "color": "#3a4a6a",
+    "brim": "#c9a24a"
+   },
+   {
+    "kind": "scarf",
+    "color": "#a8553a",
+    "color2": "#e6dcc8"
+   }
+  ],
+  "face": {
+   "stubble": "#2a2a2a",
+   "brows": "#1a1a1a"
+  }
+ }
+}

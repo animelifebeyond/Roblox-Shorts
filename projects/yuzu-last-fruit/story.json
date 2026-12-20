@@ -1,0 +1,3649 @@
+{
+ "audio": "audio/yuzu-last-fruit.wav",
+ "names": [
+  "Yuki",
+  "Grandma",
+  "Yuzu"
+ ],
+ "sfx": [],
+ "shots": [
+  {
+   "id": "01_village",
+   "cue": 0,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -34,
+       6.5,
+       22
+      ],
+      "target": [
+       8,
+       6.0,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -27,
+       6.3,
+       18
+      ],
+      "target": [
+       8,
+       6.0,
+       -8
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.032,
+       0.024
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -4
+    ],
+    "extent": 80
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   }
+  },
+  {
+   "id": "02_fruit",
+   "cue": 3,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 30,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       6.2,
+       1.6
+      ],
+      "target": [
+       0.4,
+       6.3,
+       -2.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.0,
+       6.2,
+       0.8
+      ],
+      "target": [
+       0.4,
+       6.3,
+       -2.6
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.024,
+       0.018
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -3
+    ],
+    "extent": 16
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "focus": 4.74
+   }
+  },
+  {
+   "id": "03_nobody",
+   "cue": 9,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -9.973,
+       4.4,
+       -13.091
+      ],
+      "target": [
+       -5.26,
+       3.9,
+       1.703
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -9.643,
+       4.365,
+       -12.055
+      ],
+      "target": [
+       -5.26,
+       3.9,
+       1.703
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -5.0,
+      1.6
+     ],
+     "yaw": 146.7,
+     "faces": [
+      {
+       "f": 0,
+       "v": "angryTalk"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "shakeHead",
+       "word": 9
+      }
+     ],
+     "lookAt": [
+      0,
+      -6
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -5.0,
+     2,
+     1.6
+    ],
+    "extent": 26
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.000198,
+    "maxblur": 0.0099,
+    "subject": 0
+   }
+  },
+  {
+   "id": "04_bow",
+   "cue": 15,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -2,
+       5.2,
+       24
+      ],
+      "target": [
+       0,
+       4,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1,
+       5,
+       21
+      ],
+      "target": [
+       0,
+       4,
+       -2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -5.0,
+      1.6
+     ],
+     "yaw": 146.7,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "nod",
+       "word": 17
+      }
+     ],
+     "lookAt": [
+      0,
+      -6
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     2
+    ],
+    "extent": 50
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 10,
+     "area": [
+      -14,
+      -4,
+      14,
+      8
+     ],
+     "focus": [
+      0,
+      -6
+     ],
+     "pairs": 0.2,
+     "seed": 5,
+     "walk": 0
+    }
+   ]
+  },
+  {
+   "id": "05_tiptoe",
+   "cue": 21,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 44,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       1.8,
+       14
+      ],
+      "target": [
+       -2,
+       3.2,
+       6.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -2,
+       1.8,
+       14
+      ],
+      "target": [
+       1,
+       3.2,
+       6.5
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      -10,
+      6.5
+     ],
+     "yaw": 90,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "walk",
+       "at": 0
+      }
+     ],
+     "path": [
+      {
+       "f": 0,
+       "pos": [
+        -10,
+        6.5
+       ]
+      },
+      {
+       "f": 34,
+       "pos": [
+        4,
+        6.5
+       ]
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -3,
+     2,
+     6.5
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.000154,
+    "maxblur": 0.0077,
+    "subject": 0
+   }
+  },
+  {
+   "id": "06_rule",
+   "cue": 25,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -1.2,
+       3.8,
+       3.4
+      ],
+      "target": [
+       -3.8,
+       3.3,
+       -1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.9,
+       3.8,
+       2.6
+      ],
+      "target": [
+       -3.8,
+       3.3,
+       -1.5
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.024,
+       0.018
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     -3.8,
+     2,
+     -1.5
+    ],
+    "extent": 16
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.000176,
+    "maxblur": 0.0088,
+    "focus": 5.57
+   }
+  },
+  {
+   "id": "07_never",
+   "cue": 29,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 28,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.9,
+       5.5,
+       -0.2
+      ],
+      "target": [
+       0.9,
+       5.4,
+       -2.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.6,
+       5.5,
+       -0.9
+      ],
+      "target": [
+       0.9,
+       5.4,
+       -2.7
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.02,
+       0.015
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0.9,
+     2,
+     -2.7
+    ],
+    "extent": 12
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "focus": 2.69
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "08_name",
+   "cue": 34,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       1.3,
+       4.4,
+       18.489
+      ],
+      "target": [
+       2.245,
+       3.9,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.366,
+       4.365,
+       17.405
+      ],
+      "target": [
+       2.245,
+       3.9,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      2,
+      3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "wave",
+       "word": 35
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "shadow": {
+    "focus": [
+     2,
+     2,
+     3
+    ],
+    "extent": 26
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.000198,
+    "maxblur": 0.0099,
+    "subject": 0
+   }
+  },
+  {
+   "id": "09_why",
+   "cue": 38,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       5.204,
+       4.6,
+       12.972
+      ],
+      "target": [
+       2.132,
+       4.35,
+       2.952
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       4.958,
+       4.58,
+       12.171
+      ],
+      "target": [
+       2.132,
+       4.35,
+       2.952
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      2,
+      3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "nod",
+       "word": 40
+      }
+     ],
+     "lookAt": [
+      0,
+      -6
+     ],
+     "talk": true
+    }
+   ],
+   "shadow": {
+    "focus": [
+     2,
+     2,
+     3
+    ],
+    "extent": 18
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  },
+  {
+   "id": "10_grandma",
+   "cue": 43,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.118,
+       4.6,
+       10.684
+      ],
+      "target": [
+       -2.901,
+       4.35,
+       2.901
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.557,
+       4.58,
+       10.061
+      ],
+      "target": [
+       -2.901,
+       4.35,
+       2.901
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -3,
+      3
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "lookAt": [
+      1.6,
+      3
+     ],
+     "talk": true
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -3,
+     2,
+     3
+    ],
+    "extent": 18
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  },
+  {
+   "id": "11_lights",
+   "cue": 46,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 40,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.7,
+       4.6,
+       22.049
+      ],
+      "target": [
+       -0.7,
+       3.9,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.7,
+       4.565,
+       21.097
+      ],
+      "target": [
+       -0.7,
+       3.9,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -3,
+      3
+     ],
+     "yaw": 20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "nod",
+       "word": 49
+      }
+     ],
+     "lookAt": [
+      1.6,
+      3
+     ]
+    },
+    {
+     "character": "yuki",
+     "pos": [
+      1.6,
+      3
+     ],
+     "yaw": -20,
+     "faces": [
+      {
+       "f": 0,
+       "v": "neutralTalk"
+      }
+     ],
+     "lookAt": [
+      -3,
+      3
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -0.7,
+     2,
+     3
+    ],
+    "extent": 26
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.25,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.000132,
+    "maxblur": 0.0066,
+    "subject": 0
+   }
+  },
+  {
+   "id": "12_night",
+   "cue": 52,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -34,
+       6.0,
+       22
+      ],
+      "target": [
+       8,
+       6.0,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -27,
+       6.0,
+       18
+      ],
+      "target": [
+       8,
+       6.0,
+       -8
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.032,
+       0.024
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -4
+    ],
+    "extent": 80
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   }
+  },
+  {
+   "id": "13_lantern",
+   "cue": 59,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 30,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       3.4,
+       7.8,
+       8.2
+      ],
+      "target": [
+       0,
+       8.9,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.6,
+       7.9,
+       6.6
+      ],
+      "target": [
+       0,
+       8.9,
+       2.2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.024,
+       0.018
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     2
+    ],
+    "extent": 16
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "focus": 6.98
+   }
+  },
+  {
+   "id": "14_search",
+   "cue": 63,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       5.4,
+       26
+      ],
+      "target": [
+       2,
+       3.6,
+       4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3,
+       5.2,
+       23
+      ],
+      "target": [
+       2,
+       3.6,
+       4
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     6
+    ],
+    "extent": 70
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 18,
+     "area": [
+      -26,
+      0,
+      26,
+      12
+     ],
+     "walk": 0.6,
+     "walkDir": 90,
+     "bothWays": true,
+     "seed": 11,
+     "pairs": 0.3
+    }
+   ]
+  },
+  {
+   "id": "15_candles",
+   "cue": 65,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.6,
+       4.6,
+       13.467
+      ],
+      "target": [
+       3.14,
+       4.35,
+       3.0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.643,
+       4.58,
+       12.629
+      ],
+      "target": [
+       3.14,
+       4.35,
+       3.0
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "taro",
+     "pos": [
+      3,
+      3
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "lookAt": [
+      -4,
+      3
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     3,
+     2,
+     3
+    ],
+    "extent": 18
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  },
+  {
+   "id": "16_nobody",
+   "cue": 67,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8,
+       5.0,
+       20
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3,
+       5.2,
+       27
+      ],
+      "target": [
+       0,
+       4.0,
+       2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -2,
+      4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "lookAt": [
+      3,
+      6
+     ]
+    },
+    {
+     "character": "taro",
+     "pos": [
+      5,
+      4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "lookAt": [
+      -2,
+      4
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     4
+    ],
+    "extent": 60
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 14,
+     "area": [
+      -16,
+      -2,
+      16,
+      12
+     ],
+     "focus": [
+      0,
+      -6
+     ],
+     "pairs": 0.4,
+     "seed": 13,
+     "walk": 0
+    }
+   ]
+  },
+  {
+   "id": "17_looked",
+   "cue": 70,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       4.6,
+       5.2,
+       7.2
+      ],
+      "target": [
+       0.4,
+       5.0,
+       -2.4
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       3.4,
+       5.1,
+       6.2
+      ],
+      "target": [
+       0.4,
+       5.0,
+       -2.4
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.032,
+       0.024
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "worried"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "lookAround",
+       "word": 38
+      }
+     ],
+     "lookAt": [
+      0.9,
+      -2.7
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0.9,
+     2,
+     2.2
+    ],
+    "extent": 26
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000176,
+    "maxblur": 0.0088,
+    "subject": 0
+   }
+  },
+  {
+   "id": "18_glow",
+   "cue": 75,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 30,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.1,
+       5.6,
+       0.4
+      ],
+      "target": [
+       0.9,
+       5.4,
+       -2.7
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       1.5,
+       5.5,
+       -0.5
+      ],
+      "target": [
+       0.9,
+       5.4,
+       -2.7
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.016,
+       0.012
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0.9,
+     2,
+     -2.7
+    ],
+    "extent": 12
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "orb",
+     "pos": [
+      0.9,
+      5.4,
+      -2.7
+     ],
+     "radius": 0.66,
+     "color": "#ffb347",
+     "intensity": 0.0,
+     "light": 0,
+     "halo": 10
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04,
+    "lastGlow": 1.0
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "focus": 3.33
+   }
+  },
+  {
+   "id": "19_picked",
+   "cue": 80,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -14.589,
+       4.4,
+       -1.3
+      ],
+      "target": [
+       0.9,
+       3.9,
+       -0.49
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -13.505,
+       4.365,
+       -1.243
+      ],
+      "target": [
+       0.9,
+       3.9,
+       -0.49
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      0.9,
+      -0.7
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 82
+      }
+     ],
+     "lookAt": [
+      0.9,
+      -2.7
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0.9,
+     2,
+     -0.7
+    ],
+    "extent": 22
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "orb",
+     "pos": [
+      0.9,
+      5.4,
+      -2.7
+     ],
+     "radius": 0.66,
+     "color": "#ffb347",
+     "intensity": 0.0,
+     "light": 0,
+     "halo": 10
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04,
+    "lastGlow": 1.0
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000198,
+    "maxblur": 0.0099,
+    "subject": 0
+   },
+   "sound": "hit"
+  },
+  {
+   "id": "20_gasped",
+   "cue": 84,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 50,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -6,
+       5.2,
+       24
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3,
+       5.2,
+       21
+      ],
+      "target": [
+       0,
+       4,
+       0
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -3,
+      6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "startle",
+       "word": 2
+      }
+     ],
+     "lookAt": [
+      0.9,
+      1
+     ]
+    },
+    {
+     "character": "taro",
+     "pos": [
+      5,
+      6
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "startle",
+       "word": 2
+      }
+     ],
+     "lookAt": [
+      0.9,
+      1
+     ]
+    },
+    {
+     "character": "yuki",
+     "pos": [
+      0.9,
+      1.2
+     ],
+     "yaw": 180,
+     "faces": [
+      {
+       "f": 0,
+       "v": "nervous"
+      }
+     ],
+     "lookAt": [
+      0.9,
+      -2.7
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     3
+    ],
+    "extent": 60
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "orb",
+     "pos": [
+      0.9,
+      6.9,
+      1.2
+     ],
+     "radius": 0.66,
+     "color": "#ffb347",
+     "intensity": 2.6,
+     "light": 70,
+     "halo": 10
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04,
+    "hero": false
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 14,
+     "area": [
+      -18,
+      -2,
+      18,
+      14
+     ],
+     "focus": [
+      0.9,
+      1.2
+     ],
+     "pairs": 0.3,
+     "seed": 17,
+     "walk": 0
+    }
+   ]
+  },
+  {
+   "id": "21_glow_stays",
+   "cue": 88,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 38,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       0.4,
+       4.4,
+       17.689
+      ],
+      "target": [
+       1.075,
+       3.9,
+       2.2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       0.447,
+       4.365,
+       16.605
+      ],
+      "target": [
+       1.075,
+       3.9,
+       2.2
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "hollowShock"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "armsUp",
+       "word": 88
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0.9,
+     2,
+     2.2
+    ],
+    "extent": 22
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "orb",
+     "pos": [
+      0.9,
+      7.2,
+      2.2
+     ],
+     "radius": 0.66,
+     "color": "#ffb347",
+     "intensity": 2.6,
+     "light": 70,
+     "halo": 11
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.0,
+    "shoji": 0.04,
+    "hero": false
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000198,
+    "maxblur": 0.0099,
+    "subject": 0
+   }
+  },
+  {
+   "id": "22_spread",
+   "cue": 93,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 54,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -30,
+       6.0,
+       22
+      ],
+      "target": [
+       8,
+       6.0,
+       -8
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -22,
+       6.2,
+       18
+      ],
+      "target": [
+       8,
+       6.0,
+       -8
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.032,
+       0.024
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     -4
+    ],
+    "extent": 80
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.7,
+    "shoji": 0.7,
+    "hero": false
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "sound": "whoosh"
+  },
+  {
+   "id": "23_understood",
+   "cue": 98,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 34,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       2.324,
+       4.6,
+       12.577
+      ],
+      "target": [
+       1.038,
+       4.35,
+       2.176
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       2.221,
+       4.58,
+       11.745
+      ],
+      "target": [
+       1.038,
+       4.35,
+       2.176
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.048,
+       0.036
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      0.9,
+      2.2
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      },
+      {
+       "word": 101,
+       "v": "dotSmile"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0.9,
+     2,
+     2.2
+    ],
+    "extent": 18
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "orb",
+     "pos": [
+      0.9,
+      7.2,
+      2.2
+     ],
+     "radius": 0.66,
+     "color": "#ffb347",
+     "intensity": 2.6,
+     "light": 70,
+     "halo": 11
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.9,
+    "shoji": 0.9,
+    "hero": false
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.00022,
+    "maxblur": 0.011,
+    "subject": 0
+   }
+  },
+  {
+   "id": "24_not_forbidden",
+   "cue": 102,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.2,
+       3.6,
+       2.6
+      ],
+      "target": [
+       -3.8,
+       3.3,
+       -1.5
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.2,
+       3.6,
+       2.0
+      ],
+      "target": [
+       -3.8,
+       3.3,
+       -1.5
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.024,
+       0.018
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [],
+   "shadow": {
+    "focus": [
+     -3.8,
+     2,
+     -1.5
+    ],
+    "extent": 16
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    }
+   ],
+   "setParams": {
+    "lanterns": 1.0,
+    "shoji": 1.0,
+    "hero": false
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.000176,
+    "maxblur": 0.0088,
+    "focus": 5.46
+   }
+  },
+  {
+   "id": "25_saved",
+   "cue": 107,
+   "set": "snowVillage",
+   "look": "CINEMA_NIGHT",
+   "camera": {
+    "fov": 52,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -8,
+       6.0,
+       24
+      ],
+      "target": [
+       2,
+       4.4,
+       -2
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -3,
+       6.0,
+       20
+      ],
+      "target": [
+       2,
+       4.4,
+       -2
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "yuki",
+     "pos": [
+      0.9,
+      4.4
+     ],
+     "yaw": 0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     0,
+     2,
+     4
+    ],
+    "extent": 60
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "orb",
+     "pos": [
+      0.9,
+      7.4,
+      4.4
+     ],
+     "radius": 0.66,
+     "color": "#ffb347",
+     "intensity": 2.6,
+     "light": 50,
+     "halo": 11
+    }
+   ],
+   "setParams": {
+    "lanterns": 1.0,
+    "shoji": 1.0,
+    "hero": false
+   },
+   "lookOverrides": {
+    "lights": {
+     "hemi": {
+      "sky": "#8aa0d8",
+      "ground": "#4a5a7a",
+      "intensity": 1.0
+     },
+     "key": {
+      "color": "#a8c0ff",
+      "intensity": 1.6,
+      "from": [
+       0.45,
+       0.8,
+       0.5
+      ],
+      "shadow": true
+     }
+    }
+   },
+   "dof": {
+    "aperture": 0.00011,
+    "maxblur": 0.0055,
+    "subject": 0
+   },
+   "crowds": [
+    {
+     "palette": "cozy",
+     "count": 18,
+     "area": [
+      -20,
+      -2,
+      20,
+      14
+     ],
+     "focus": [
+      0.9,
+      4.4
+     ],
+     "cheer": 0.5,
+     "pairs": 0.2,
+     "seed": 19,
+     "walk": 0
+    }
+   ]
+  },
+  {
+   "id": "26_winter",
+   "cue": 112,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 48,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -3,
+       5.4,
+       22
+      ],
+      "target": [
+       0,
+       4.2,
+       -1
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -1.5,
+       5.2,
+       19
+      ],
+      "target": [
+       0,
+       4.2,
+       -1
+      ],
+      "ease": "smooth"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -2.2,
+      1.6
+     ],
+     "yaw": 90.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "lookAt": [
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "character": "yuki",
+     "pos": [
+      1.6,
+      1.6
+     ],
+     "yaw": -90.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "lookAt": [
+      -2.2,
+      1.6
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -0.3,
+     2,
+     1.6
+    ],
+    "extent": 40
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.1,
+        3.4,
+        -2.2
+       ],
+       "size": [
+        0.28,
+        6.8,
+        0.28
+       ],
+       "color": "#8a6240"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        3.4,
+        -2.2
+       ],
+       "size": [
+        0.28,
+        6.8,
+        0.28
+       ],
+       "color": "#8a6240"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        0.9,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9500000000000002,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        3.0,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        4.050000000000001,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        5.1000000000000005,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        6.15,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.3,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.00011,
+    "maxblur": 0.0055,
+    "subject": 0
+   }
+  },
+  {
+   "id": "27_ladder",
+   "cue": 115,
+   "set": "snowVillage",
+   "look": "CINEMA_GOLDEN",
+   "camera": {
+    "fov": 36,
+    "keys": [
+     {
+      "u": 0,
+      "pos": [
+       -0.3,
+       4.6,
+       20.75
+      ],
+      "target": [
+       -0.3,
+       3.9,
+       1.6
+      ]
+     },
+     {
+      "u": 1,
+      "pos": [
+       -0.3,
+       4.565,
+       19.793
+      ],
+      "target": [
+       -0.3,
+       3.9,
+       1.6
+      ],
+      "ease": "linear"
+     }
+    ],
+    "shake": [
+     {
+      "f0": 0,
+      "f1": 999,
+      "ampDeg": [
+       0.04,
+       0.03
+      ],
+      "mode": "random"
+     }
+    ]
+   },
+   "actors": [
+    {
+     "character": "grandma",
+     "pos": [
+      -2.2,
+      1.6
+     ],
+     "yaw": 90.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "dotSmile"
+      }
+     ],
+     "clips": [
+      {
+       "clip": "reachForward",
+       "word": 116
+      }
+     ],
+     "lookAt": [
+      1.6,
+      1.6
+     ]
+    },
+    {
+     "character": "yuki",
+     "pos": [
+      1.6,
+      1.6
+     ],
+     "yaw": -90.0,
+     "faces": [
+      {
+       "f": 0,
+       "v": "bigHappy"
+      }
+     ],
+     "lookAt": [
+      -2.2,
+      1.6
+     ]
+    }
+   ],
+   "shadow": {
+    "focus": [
+     -0.3,
+     2,
+     1.6
+    ],
+    "extent": 26
+   },
+   "vfx": [
+    {
+     "type": "embers",
+     "count": 800,
+     "centre": [
+      0,
+      9,
+      2
+     ],
+     "box": [
+      64,
+      22,
+      30
+     ],
+     "rise": -2.3,
+     "wind": [
+      0.5,
+      0
+     ],
+     "size": 0.13,
+     "hot": "#ffffff",
+     "cool": "#cfe4ff",
+     "gain": 1.5
+    },
+    {
+     "type": "props",
+     "items": [
+      {
+       "shape": "box",
+       "pos": [
+        -1.1,
+        3.4,
+        -2.2
+       ],
+       "size": [
+        0.28,
+        6.8,
+        0.28
+       ],
+       "color": "#8a6240"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        0.5,
+        3.4,
+        -2.2
+       ],
+       "size": [
+        0.28,
+        6.8,
+        0.28
+       ],
+       "color": "#8a6240"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        0.9,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        1.9500000000000002,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        3.0,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        4.050000000000001,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        5.1000000000000005,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      },
+      {
+       "shape": "box",
+       "pos": [
+        -0.3,
+        6.15,
+        -2.2
+       ],
+       "size": [
+        1.6,
+        0.2,
+        0.24
+       ],
+       "color": "#a8804e"
+      }
+     ]
+    }
+   ],
+   "setParams": {
+    "lanterns": 0.3,
+    "shoji": 0.5
+   },
+   "dof": {
+    "aperture": 0.000154,
+    "maxblur": 0.0077,
+    "subject": 0
+   }
+  }
+ ]
+}

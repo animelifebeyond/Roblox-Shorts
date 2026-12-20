@@ -508,3 +508,17 @@ vfx.add("lightshafts", (p) => {
   update(0);
   return { object: g, update };
 });
+
+// ---------------------------------------------------------------- orb
+// A glowing ball of light (a magic fruit, a lantern flame): pos, radius, color, intensity (above 1 blooms), light = brightness of the light it casts (0 = none),
+// halo = size of the soft glow around it. Gently pulses.
+vfx.add("orb", (p) => {
+  const g = new THREE.Group(), col = new THREE.Color(p.color ?? "#ffb347"), pos = (p.pos ?? [0, 5, 0]) as [number, number, number], R = p.radius ?? 0.6;
+  const core = new THREE.Mesh(new THREE.SphereGeometry(R, 20, 14), new THREE.MeshStandardMaterial({ color: p.fruit ?? "#f6b81c", roughness: 0.4, emissive: col, emissiveIntensity: p.intensity ?? 2.4 })); core.userData.noAO = true; g.add(core);
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d")!, gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, "rgba(255,255,255,0.9)"); gr.addColorStop(0.25, "rgba(255,255,255,0.35)"); gr.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), color: col, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0.8, fog: false })); halo.scale.setScalar(R * (p.halo ?? 7)); halo.userData.noAO = true; g.add(halo);
+  let light: THREE.PointLight | null = null; if ((p.light ?? 60) > 0) { light = new THREE.PointLight(col, p.light ?? 60, 28, 1.6); g.add(light); }
+  g.position.set(...pos);
+  return { object: g, update: (f: number) => { const k = 1 + 0.06 * Math.sin(f * 0.18); halo.scale.setScalar(R * (p.halo ?? 7) * k); if (light) light.intensity = (p.light ?? 60) * k; } };
+});
