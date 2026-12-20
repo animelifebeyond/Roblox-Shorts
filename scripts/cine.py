@@ -77,6 +77,11 @@ class Cine:
         pos = (start[0], h, start[1]); tgt = (end[0], look_y, end[1])
         return cam(pos, tgt, _mix(pos, tgt, push), tgt, fov, ease="smooth", shake=handheld(0.4))
 
+    def at_point(self, tgt, width=3.0, fov=30, yaw=0.0, h=None, push=0.06):
+        """frame a point in space (a fruit, a sign, a lantern) so `width` studs fill the frame; camera on the side given by yaw (0 = +Z side)"""
+        d = fit(width, fov); r = math.radians(yaw); pos = (tgt[0] + math.sin(r) * d, tgt[1] if h is None else h, tgt[2] + math.cos(r) * d)
+        return cam(pos, tgt, _mix(pos, tgt, push), tgt, fov, ease="smooth", shake=handheld(0.25))
+
     def wide(self, names, h=5.2, fov=48, pad=4.0, yaw=0.0, push=0.05):
         """everyone in `names` fits the frame (use for groups and crowd scenes)"""
         xs = [self.a[n][0] for n in names]; zs = [self.a[n][1] for n in names]

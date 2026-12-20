@@ -1,6 +1,6 @@
 // SET: snowVillage. A snowy Japanese mountain village at the turn of winter: timber houses with tiled, snow-capped roofs, glowing paper-screen
 // windows, rows of paper lanterns, stone lanterns, bamboo fences, a shrine gate far off, and the village's yuzu trees heavy with yellow fruit.
-// The main tree stands at (0, 0, -6); its LAST fruit hangs at (0.9, 5.4, -2.7). Houses face +Z at z = -16. Camera on +Z.
+// The main tree stands at (0, 0, -6); its LAST fruit hangs at (0.9, 5.4, -1.9). Houses face +Z at z = -16. Camera on +Z.
 // setParams: hero false removes the last fruit (after it is picked), lanterns 0..1 (paper lanterns and stone lanterns lit), shoji 0..1 (window glow), lastGlow 0..1 (the last yuzu glows), snow true/false.
 import * as THREE from "three";
 import { rng } from "../core/rng";
@@ -85,10 +85,12 @@ export function buildSnowVillage(scene: THREE.Scene, P: SnowVillageParams) {
     fr.castShadow = true; fr.userData.noAO = true; g.add(fr);
     if (P.snow) for (let i = 0; i < 6; i++) { const sn = new THREE.Mesh(new THREE.SphereGeometry(1.4 + r(), 8, 5), snowMat()); sn.position.set((r() - 0.5) * 5, 9.4 + r() * 1.4, (r() - 0.5) * 5); sn.scale.y = 0.3; g.add(sn); }
     if (hero && P.hero) {
-      const st = cyl(g, 0.04, 0.05, 0.5, mat("#5a7a2a", 1), 0.9, 5.9, 3.3, 4); void st;   // stem
+      const twig = cyl(g, 0.07, 0.12, 2.4, mat("#4a3a30", 1), 0.7, 5.9, 3.2, 5); twig.rotation.x = 1.25; twig.rotation.z = 0.15;   // a twig carries it out of the leaves
+      cyl(g, 0.04, 0.05, 0.5, mat("#5a7a2a", 1), 0.9, 5.9, 4.1, 4);
+      for (const [fx, fy, fz] of [[-0.9, 6.3, 3.9], [2.1, 6.0, 3.8], [0.1, 6.9, 3.7], [1.7, 5.2, 3.9], [-0.4, 5.6, 4.0]] as const) { const sf = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8), mat(["#f2b824", "#e8a020", "#f7c63a"][Math.abs(Math.round(fx * 7)) % 3], 0.55)); sf.position.set(fx, fy, fz); sf.scale.y = 0.92; sf.castShadow = true; sf.userData.noAO = true; g.add(sf); cyl(g, 0.03, 0.03, 0.4, mat("#5a7a2a", 1), fx, fy + 0.45, fz, 4); }
       const gm = new THREE.MeshStandardMaterial({ color: "#f6b81c", roughness: 0.4, emissive: new THREE.Color("#ffb020"), emissiveIntensity: P.lastGlow * 2.6 });
-      const f = new THREE.Mesh(new THREE.SphereGeometry(0.66, 16, 12), gm); f.position.set(0.9, 5.4, 3.3); f.scale.y = 0.9; f.castShadow = true; g.add(f); f.userData.noAO = true;
-      if (P.lastGlow > 0) { const lt = new THREE.PointLight("#ffb347", 70 * P.lastGlow, 26, 1.6); lt.position.set(0.9, 5.6, 3.9); g.add(lt); }
+      const f = new THREE.Mesh(new THREE.SphereGeometry(0.66, 16, 12), gm); f.position.set(0.9, 5.4, 4.1); f.scale.y = 0.9; f.castShadow = true; g.add(f); f.userData.noAO = true;
+      if (P.lastGlow > 0) { const lt = new THREE.PointLight("#ffb347", 70 * P.lastGlow, 26, 1.6); lt.position.set(0.9, 5.6, 4.7); g.add(lt); }
     }
   };
   tree(0, -6, 1, 300, true); tree(-20, -8, 0.95, 400, false); tree(21, -7, 1.05, 500, false);
